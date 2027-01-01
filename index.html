@@ -1,0 +1,1514 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Javier Zuloaga — Marketing Management & Estrategia Digital</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=DM+Sans:wght@400;500;700&family=Montserrat:wght@600;700;800&family=Playfair+Display:wght@500;600&display=swap" rel="stylesheet" />
+  <style>
+    :root {
+      --bg: #F9F9F9;
+      --surface: #FFFFFF;
+      --border: #E5E7EB;
+      --ink: #122220;
+      --muted: #52605E;
+      --teal: #247c81;
+      --gold: #796521;
+    }
+    * { box-sizing: border-box; margin: 0; padding: 0; }
+    html { scroll-behavior: smooth; }
+    body {
+      background: var(--bg);
+      color: var(--ink);
+      font-family: 'DM Sans', sans-serif;
+      line-height: 1.6;
+    }
+    .container { max-width: 1120px; margin: 0 auto; padding: 0 24px; }
+    header {
+      position: sticky; top: 0; z-index: 20;
+      background: rgba(249, 249, 249, 0.94);
+      backdrop-filter: blur(8px);
+      border-bottom: 1px solid var(--border);
+    }
+    .nav {
+      display: flex; align-items: center; justify-content: space-between;
+      height: 72px; gap: 16px;
+    }
+    .brand { display: flex; align-items: center; gap: 12px; text-decoration: none; color: var(--ink); font-weight: 700; flex-shrink: 0; }
+    .mono-circle {
+      width: 38px; height: 38px; border-radius: 999px;
+      background: var(--ink); color: #FFFFFF;
+      font-family: 'Playfair Display', serif;
+      display: grid; place-items: center; font-size: 14px;
+    }
+    .nav-links { display: flex; gap: 18px; flex-wrap: wrap; }
+    .nav-links a { text-decoration: none; color: var(--muted); font-size: 14px; font-weight: 500; white-space: nowrap; }
+    .nav-links a:hover { color: var(--ink); }
+
+    section { padding: 72px 0; border-bottom: 1px solid var(--border); }
+    .eyebrow {
+      font-size: 12px; letter-spacing: 0.14em; text-transform: uppercase;
+      color: var(--teal); font-weight: 700; margin-bottom: 10px;
+    }
+    h1, h2, h3 { font-family: 'Montserrat', sans-serif; letter-spacing: -0.02em; }
+    h1 { font-size: clamp(2rem, 4vw, 3.1rem); line-height: 1.12; margin-bottom: 18px; }
+    h2 { font-size: clamp(1.5rem, 2.8vw, 2.1rem); margin-bottom: 12px; }
+    .gold-rule { width: 56px; height: 2px; background: var(--gold); margin: 18px 0; }
+
+    .hero-grid { display: grid; grid-template-columns: 320px 1fr; gap: 40px; align-items: start; }
+    .portrait-column { display: flex; flex-direction: column; gap: 12px; }
+    .portrait-box {
+      aspect-ratio: 4 / 5; border-radius: 16px; overflow: hidden;
+      background: var(--ink); border: 1px solid var(--border);
+      display: grid; place-items: center; color: #FFFFFF;
+    }
+    .portrait-box img { width: 100%; height: 100%; object-fit: cover; display: block; }
+    .portrait-fallback { font-family: 'Playfair Display', serif; font-size: 54px; letter-spacing: 0.06em; }
+    .portrait-caption {
+      font-size: 12px; letter-spacing: 0.08em; text-transform: uppercase;
+      color: var(--teal); font-weight: 700; text-align: center; line-height: 1.45;
+    }
+    .actions { display: flex; gap: 12px; flex-wrap: wrap; margin-top: 24px; }
+    .btn {
+      display: inline-flex; align-items: center; gap: 8px; padding: 12px 20px; border-radius: 8px;
+      text-decoration: none; font-weight: 600; font-size: 14px; cursor: pointer; border: 1px solid var(--ink);
+    }
+    .btn-primary { background: var(--teal); border-color: var(--teal); color: #FFFFFF; }
+    .btn-ghost { background: var(--surface); color: var(--ink); }
+
+    .grid-4 { display: grid; grid-template-columns: repeat(auto-fit, minmax(220px, 1fr)); gap: 16px; margin-top: 24px; }
+    .card {
+      background: var(--surface); border: 1px solid var(--border);
+      border-radius: 12px; padding: 22px;
+    }
+    .step-num { color: var(--gold); font-weight: 700; font-size: 13px; margin-bottom: 6px; }
+
+    .filters { display: flex; gap: 8px; flex-wrap: wrap; margin: 20px 0 24px; }
+    .filter-btn {
+      padding: 8px 14px; border-radius: 999px; border: 1px solid var(--border);
+      background: var(--surface); color: var(--ink); font-size: 13px; cursor: pointer;
+    }
+    .filter-btn.active { background: var(--ink); color: #FFFFFF; border-color: var(--ink); }
+
+    .accordion { display: flex; flex-direction: column; gap: 14px; }
+    .acc-item { background: var(--surface); border: 1px solid var(--border); border-radius: 12px; overflow: hidden; }
+    .acc-head {
+      width: 100%; background: var(--ink); color: #FFFFFF; border: 0;
+      padding: 18px 22px; display: flex; justify-content: space-between; align-items: center;
+      text-align: left; cursor: pointer; font-family: 'Montserrat', sans-serif; font-size: 16px;
+    }
+    .acc-body { display: none; padding: 20px; grid-template-columns: repeat(auto-fit, minmax(250px, 1fr)); gap: 14px; }
+    .acc-item.open .acc-body { display: grid; }
+    .brand-card {
+      border: 1px solid var(--border); border-radius: 10px; padding: 16px;
+      background: var(--bg); display: flex; flex-direction: column; justify-content: space-between; gap: 12px;
+    }
+    .brand-header { display: flex; align-items: center; gap: 12px; }
+    .logo-slot {
+      width: 42px; height: 42px; border-radius: 8px;
+      background: var(--surface); border: 1px solid var(--border);
+      display: grid; place-items: center; flex-shrink: 0; overflow: hidden;
+      font-family: 'Montserrat', sans-serif; font-size: 11px; font-weight: 700; color: var(--ink);
+    }
+    .logo-slot img { width: 100%; height: 100%; object-fit: contain; padding: 4px; display: block; }
+    .logo-slot.lg { width: 52px; height: 52px; border-radius: 10px; }
+    .brand-tag { font-size: 11px; text-transform: uppercase; letter-spacing: 0.08em; color: var(--gold); font-weight: 700; margin-bottom: 2px; }
+    .brand-sector { font-size: 12px; color: var(--teal); font-weight: 600; margin-top: 4px; }
+    .brand-impact {
+      font-size: 12px; color: var(--ink); background: var(--surface);
+      border-left: 3px solid var(--gold); padding: 8px 10px; border-radius: 0 6px 6px 0;
+    }
+    .link-btn {
+      background: none; border: 0; color: var(--teal);
+      font-weight: 700; cursor: pointer; font-size: 13px; padding: 0; text-align: left;
+    }
+
+    .timeline { display: flex; flex-direction: column; gap: 12px; margin-top: 20px; }
+    .tl-row {
+      display: grid; grid-template-columns: 120px 1fr; gap: 20px;
+      background: var(--surface); border: 1px solid var(--border); border-radius: 12px; padding: 18px 22px;
+    }
+    .tl-year { color: var(--gold); font-weight: 700; font-family: 'Montserrat', sans-serif; }
+    .tl-role {
+      display: inline-block; margin-top: 4px; margin-bottom: 6px;
+      font-size: 12px; font-weight: 700; letter-spacing: 0.06em;
+      text-transform: uppercase; color: var(--teal);
+    }
+
+    .contact-box {
+      background: var(--ink); color: #FFFFFF; border-radius: 16px; padding: 40px;
+      display: flex; flex-direction: column; gap: 20px;
+    }
+    .contact-top {
+      display: flex; flex-wrap: wrap; justify-content: space-between; align-items: center; gap: 20px;
+    }
+    .contact-actions { display: flex; gap: 12px; flex-wrap: wrap; align-items: center; position: relative; }
+    .email-popover {
+      display: none; width: 100%;
+      background: #172a28; border: 1px solid rgba(255, 255, 255, 0.16);
+      border-radius: 12px; padding: 18px; gap: 12px; flex-direction: column;
+    }
+    .email-popover.open { display: flex; }
+    .email-meta {
+      display: flex; flex-wrap: wrap; justify-content: space-between; align-items: center; gap: 10px;
+      font-size: 13px; color: #e2ecea;
+    }
+    .email-address { font-weight: 700; color: #9fd6d8; }
+    .email-controls { display: flex; flex-wrap: wrap; gap: 8px; }
+    .email-chip-btn {
+      background: var(--surface); color: var(--ink); border: 0; border-radius: 8px;
+      padding: 8px 14px; font-size: 13px; font-weight: 700; cursor: pointer; text-decoration: none;
+      display: inline-flex; align-items: center; gap: 6px;
+    }
+    .email-chip-btn.alt { background: var(--teal); color: #FFFFFF; }
+    .email-feedback { font-size: 12px; color: #e7b389; min-height: 18px; }
+
+    footer { padding: 28px 0; text-align: center; color: var(--muted); font-size: 13px; }
+    .footer-socials {
+      margin-top: 8px; display: flex; justify-content: center; gap: 16px; flex-wrap: wrap;
+    }
+    .footer-socials a { color: var(--teal); text-decoration: none; font-weight: 600; }
+    .footer-socials a:hover { text-decoration: underline; }
+
+    .drawer-backdrop {
+      position: fixed; inset: 0; background: rgba(18, 34, 32, 0.45);
+      display: none; justify-content: flex-end; z-index: 50;
+    }
+    .drawer-backdrop.open { display: flex; }
+    .drawer {
+      width: min(520px, 100%); background: var(--surface); height: 100%;
+      padding: 28px; overflow-y: auto; display: flex; flex-direction: column; gap: 14px;
+    }
+    .drawer-brand-head { display: flex; align-items: center; gap: 12px; }
+    .tabs { display: flex; gap: 8px; flex-wrap: wrap; }
+    .tab { padding: 6px 12px; border: 1px solid var(--border); border-radius: 6px; background: var(--bg); cursor: pointer; font-size: 12px; }
+    .tab.active { background: var(--teal); color: #FFFFFF; border-color: var(--teal); }
+
+    .carousel { display: flex; flex-direction: column; gap: 10px; margin-bottom: 12px; }
+    .carousel-stage {
+      position: relative; width: 100%; aspect-ratio: 4 / 3;
+      border-radius: 10px; border: 1px dashed #CBD5E1;
+      background: var(--surface); overflow: hidden; display: grid; place-items: center;
+    }
+    .carousel-stage img { width: 100%; height: 100%; object-fit: cover; display: block; }
+    .carousel-empty { font-size: 12px; color: var(--muted); text-align: center; padding: 16px; word-break: break-word; }
+    .carousel-btn {
+      position: absolute; top: 50%; transform: translateY(-50%);
+      width: 34px; height: 34px; border-radius: 999px;
+      border: 1px solid var(--border); background: rgba(255, 255, 255, 0.92);
+      color: var(--ink); font-size: 18px; font-weight: 700; cursor: pointer; display: grid; place-items: center;
+    }
+    .carousel-btn.prev { left: 10px; }
+    .carousel-btn.next { right: 10px; }
+    .carousel-bar { display: flex; align-items: center; justify-content: space-between; gap: 10px; font-size: 12px; color: var(--muted); }
+    .carousel-dots { display: flex; gap: 6px; flex-wrap: wrap; }
+    .carousel-dot { width: 8px; height: 8px; border-radius: 999px; border: 0; background: #CBD5E1; cursor: pointer; padding: 0; }
+    .carousel-dot.active { background: var(--teal); width: 18px; }
+    .carousel-note { font-size: 13px; color: var(--ink); background: var(--surface); border: 1px solid var(--border); border-radius: 8px; padding: 10px 12px; }
+
+    .detail-blocks { display: grid; gap: 10px; }
+    .detail-box { border: 1px solid var(--border); border-radius: 10px; padding: 12px 14px; background: var(--surface); }
+    .detail-box h4 {
+      font-family: 'Montserrat', sans-serif; font-size: 12px;
+      text-transform: uppercase; letter-spacing: 0.08em; color: var(--gold); margin-bottom: 6px;
+    }
+    .detail-list { list-style: none; display: grid; gap: 6px; font-size: 13px; color: var(--ink); }
+    .detail-list li strong { color: var(--teal); }
+
+    /* Burbuja + panel flotante de WhatsApp */
+    .wa-dock {
+      position: fixed; right: 22px; bottom: 22px; z-index: 40;
+      display: flex; flex-direction: column; align-items: flex-end; gap: 10px;
+    }
+    .wa-panel {
+      display: none; width: min(350px, calc(100vw - 44px));
+      background: var(--surface); border: 1px solid var(--border);
+      border-radius: 14px; overflow: hidden;
+      box-shadow: 0 18px 42px rgba(18, 34, 32, 0.22);
+    }
+    .wa-panel.open { display: flex; flex-direction: column; }
+    .wa-panel-head {
+      background: var(--ink); color: #FFFFFF; padding: 14px 16px;
+      display: flex; justify-content: space-between; align-items: center; gap: 10px;
+    }
+    .wa-panel-head small { display: block; color: #9fd6d8; font-size: 11px; }
+    .wa-panel-close {
+      background: transparent; color: #FFFFFF; border: 1px solid rgba(255,255,255,0.28);
+      border-radius: 6px; padding: 4px 8px; font-size: 12px; cursor: pointer;
+    }
+    .wa-panel-body { padding: 14px; display: flex; flex-direction: column; gap: 10px; }
+    .wa-presets { display: flex; gap: 6px; flex-wrap: wrap; }
+    .wa-preset-btn {
+      border: 1px solid var(--border); background: var(--bg); color: var(--ink);
+      border-radius: 999px; padding: 5px 10px; font-size: 11px; font-weight: 600; cursor: pointer;
+    }
+    .wa-preset-btn.active { background: var(--ink); color: #FFFFFF; border-color: var(--ink); }
+    .wa-textarea {
+      width: 100%; min-height: 82px; resize: vertical;
+      border: 1px solid var(--border); border-radius: 8px; padding: 10px;
+      font-family: 'DM Sans', sans-serif; font-size: 13px; color: var(--ink);
+      background: var(--bg);
+    }
+    .wa-panel-actions { display: flex; gap: 8px; flex-wrap: wrap; }
+    .wa-go {
+      flex: 1; text-align: center; text-decoration: none;
+      background: var(--teal); color: #FFFFFF; border-radius: 8px;
+      padding: 10px 12px; font-size: 13px; font-weight: 700;
+    }
+    .wa-go:hover { background: var(--ink); }
+    .wa-copy {
+      background: var(--surface); color: var(--ink); border: 1px solid var(--gold);
+      border-radius: 8px; padding: 10px 12px; font-size: 12px; font-weight: 700; cursor: pointer;
+    }
+    .wa-note { font-size: 12px; color: var(--muted); min-height: 16px; }
+    .wa-bubble {
+      display: inline-flex; align-items: center; gap: 10px;
+      background: var(--teal); color: #FFFFFF; border: 1px solid rgba(255, 255, 255, 0.25);
+      border-radius: 999px; padding: 12px 20px; cursor: pointer;
+      font-family: 'Montserrat', sans-serif; font-size: 13px; font-weight: 700;
+      box-shadow: 0 12px 30px rgba(18, 34, 32, 0.24);
+      transition: transform 0.15s ease, background 0.15s ease;
+    }
+    .wa-bubble:hover { transform: translateY(-2px); background: var(--ink); border-color: var(--gold); }
+    .wa-dot { width: 9px; height: 9px; border-radius: 999px; background: #8fd3d6; flex-shrink: 0; }
+
+    @media (max-width: 820px) {
+      .hero-grid { grid-template-columns: 1fr; }
+      .tl-row { grid-template-columns: 1fr; gap: 6px; }
+      .contact-box { padding: 28px 22px; }
+    }
+  </style>
+</head>
+<body>
+  <header>
+    <div class="container nav">
+      <a class="brand" href="#perfil">
+        <span class="mono-circle">JZ</span>
+        <span>Javier Zuloaga</span>
+      </a>
+      <nav class="nav-links" aria-label="Navegación principal">
+        <a href="#perfil">Perfil</a>
+        <a href="#criterio">Criterio</a>
+        <a href="#casos">Casos</a>
+        <a href="#trayectoria">Trayectoria</a>
+        <a href="#contacto">Contacto</a>
+      </nav>
+    </div>
+  </header>
+
+  <main>
+    <section id="perfil">
+      <div class="container hero-grid">
+        <div class="portrait-column">
+          <div class="portrait-box">
+            <img src="assets/perfil.jpg" alt="Javier Zuloaga" onerror="this.style.display='none'; this.nextElementSibling.style.display='block';" />
+            <span class="portrait-fallback" style="display:none;">JZ</span>
+          </div>
+          <p class="portrait-caption">Marketing Management · Brand Strategy · B2B/B2C · IA aplicada</p>
+        </div>
+        <div>
+          <div class="eyebrow">Perfil ejecutivo</div>
+          <h1>Liderazgo de marca, estrategia digital y ejecución medible.</h1>
+          <div class="gold-rule"></div>
+          <p style="color: var(--muted);">
+            +8 años coordinando marcas, equipos y campañas B2B/B2C en Latinoamérica. Conecto posicionamiento, arquitectura comercial y embudos de captación sin depender de fórmulas genéricas.
+          </p>
+          <div class="actions">
+            <a class="btn btn-primary" href="#casos">Ver casos ancla</a>
+            <a class="btn btn-ghost" href="assets/CV-Javier-Zuloaga.pdf" download>Descargar CV</a>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <section id="criterio">
+      <div class="container">
+        <div class="eyebrow">Sistema de trabajo</div>
+        <h2>Metodología G · R · O · W</h2>
+        <div class="grid-4">
+          <div class="card"><div class="step-num">01 · G</div><h3>Generar</h3><p style="color:var(--muted);font-size:14px;">Investigación, Value Brand Ideal, Buyer Persona y demanda calificada.</p></div>
+          <div class="card"><div class="step-num">02 · R</div><h3>Relacionar</h3><p style="color:var(--muted);font-size:14px;">Narrativa editorial, CRM y nutrición por etapa del ciclo de compra.</p></div>
+          <div class="card"><div class="step-num">03 · O</div><h3>Ofertar</h3><p style="color:var(--muted);font-size:14px;">Propuestas comerciales, lanzamientos y co-branding orientados a cierre.</p></div>
+          <div class="card"><div class="step-num">04 · W</div><h3>Escalar</h3><p style="color:var(--muted);font-size:14px;">Pauta, remarketing, semaforización e IA operativa para equipos.</p></div>
+        </div>
+      </div>
+    </section>
+
+    <section id="casos">
+      <div class="container">
+        <div class="eyebrow">Evidencia selectiva</div>
+        <h2>Casos ancla</h2>
+        <div class="filters" role="group" aria-label="Filtrar casos">
+          <button class="filter-btn active" data-filter="all">Todos</button>
+          <button class="filter-btn" data-filter="grupo">Real Estate & Grupo</button>
+          <button class="filter-btn" data-filter="agencia">E-commerce & Agencias</button>
+          <button class="filter-btn" data-filter="b2b">B2B & Industrial</button>
+        </div>
+        <div class="accordion" id="accordionList"></div>
+      </div>
+    </section>
+
+    <section id="trayectoria">
+      <div class="container">
+        <div class="eyebrow">Línea de tiempo</div>
+        <h2>Trayectoria & estructura</h2>
+        <div class="timeline">
+          <div class="tl-row">
+            <div class="tl-year">2016</div>
+            <div>
+              <strong>Compuven Graphic & Arte Parrilla</strong>
+              <div class="tl-role">Consultor de Branding & Estrategia Digital</div>
+              <p style="color:var(--muted);font-size:14px;">Reconstrucción de identidad, estrategia digital y campañas base.</p>
+            </div>
+          </div>
+          <div class="tl-row">
+            <div class="tl-year">2016–2018</div>
+            <div>
+              <strong>InterSad</strong>
+              <div class="tl-role">Estratega de Marca & Marketing B2B</div>
+              <p style="color:var(--muted);font-size:14px;">Posicionamiento B2B, Buyer's Journey y embudos para Offshore Services e Infrastruktur.</p>
+            </div>
+          </div>
+          <div class="tl-row">
+            <div class="tl-year">2017</div>
+            <div>
+              <strong>Sistemex</strong>
+              <div class="tl-role">Digital Marketing Project Manager</div>
+              <p style="color:var(--muted);font-size:14px;">Coordinación de estrategia y piezas para Salvatore y Médicamid.</p>
+            </div>
+          </div>
+          <div class="tl-row">
+            <div class="tl-year">2018–2020</div>
+            <div>
+              <strong>Klikealo LATAM</strong>
+              <div class="tl-role">Digital Marketing Project Manager & Brand Manager</div>
+              <p style="color:var(--muted);font-size:14px;">Gestión multi-marca de e-commerce, branding y performance en LATAM.</p>
+            </div>
+          </div>
+          <div class="tl-row">
+            <div class="tl-year">2022–2024</div>
+            <div>
+              <strong>Bandes Corp · Grupo Brandes</strong>
+              <div class="tl-role">Coordinador de Mercadeo · Marketing Management</div>
+              <p style="color:var(--muted);font-size:14px;">Dirección de mercadeo y comercialización para +Inmuebles, centros comerciales y BandePellet.</p>
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <section id="contacto" style="border-bottom:0;">
+      <div class="container">
+        <div class="contact-box">
+          <div class="contact-top">
+            <div>
+              <div class="eyebrow" style="color:#8fd3d6;">Siguiente paso</div>
+              <h2 style="color:#FFFFFF;">¿Conversamos sobre tu marca o equipo?</h2>
+              <p style="color:#d6e0de;font-size:14px;">Maracay, Venezuela · Modalidad remota o híbrida</p>
+            </div>
+            <div class="contact-actions">
+              <button
+                class="btn btn-ghost"
+                id="toggleEmailPanel"
+                type="button"
+                aria-expanded="false"
+                aria-controls="emailPopover"
+              >
+                Enviar correo
+              </button>
+              <a
+                class="btn"
+                style="color:#FFFFFF;border-color:rgba(255,255,255,0.35);"
+                href="https://www.linkedin.com/in/javier-zuloaga/"
+                target="_blank"
+                rel="noopener noreferrer"
+              >
+                LinkedIn
+              </a>
+              <a
+                class="btn"
+                style="color:#FFFFFF;border-color:rgba(255,255,255,0.35);"
+                href="https://www.instagram.com/ztratego?evlk=eWRwc25iNzR3OTB3"
+                target="_blank"
+                rel="noopener noreferrer"
+              >
+                Instagram
+              </a>
+              <a
+                class="btn"
+                style="color:#FFFFFF;border-color:rgba(255,255,255,0.35);"
+                href="https://www.tiktok.com/@ztratego"
+                target="_blank"
+                rel="noopener noreferrer"
+              >
+                TikTok
+              </a>
+            </div>
+          </div>
+
+          <div class="email-popover" id="emailPopover" role="region" aria-label="Opciones de envío de correo">
+            <div class="email-meta">
+              <span>Destino: <strong class="email-address">javierantoniozuloaga@gmail.com</strong></span>
+              <span id="emailFeedback" class="email-feedback"></span>
+            </div>
+            <div class="email-controls">
+              <a
+                class="email-chip-btn alt"
+                href="mailto:javierantoniozuloaga@gmail.com?subject=Consulta%20desde%20Portafolio%20%E2%80%94%20Javier%20Zuloaga&body=Hola%20Javier%2C%20vi%20tu%20portafolio%20y%20me%20gustar%C3%ADa%20conversar."
+              >
+                Abrir correo (App)
+              </a>
+              <a
+                class="email-chip-btn"
+                href="https://mail.google.com/mail/?view=cm&fs=1&to=javierantoniozuloaga@gmail.com&su=Consulta%20desde%20Portafolio%20%E2%80%94%20Javier%20Zuloaga&body=Hola%20Javier%2C%20vi%20tu%20portafolio%20y%20me%20gustar%C3%ADa%20conversar."
+                target="_blank"
+                rel="noopener noreferrer"
+              >
+                Abrir en Gmail Web
+              </a>
+              <button class="email-chip-btn" id="copyEmailBtn" type="button">
+                Copiar dirección
+              </button>
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+  </main>
+
+  <footer>
+    <div class="container">
+      <div>Javier Zuloaga · Maracay, Venezuela · Portafolio 2027</div>
+      <div class="footer-socials" aria-label="Redes sociales">
+        <a href="https://www.linkedin.com/in/javier-zuloaga/" target="_blank" rel="noopener noreferrer">LinkedIn</a>
+        <a href="https://www.instagram.com/ztratego?evlk=eWRwc25iNzR3OTB3" target="_blank" rel="noopener noreferrer">Instagram (@ztratego)</a>
+        <a href="https://www.tiktok.com/@ztratego" target="_blank" rel="noopener noreferrer">TikTok (@ztratego)</a>
+      </div>
+    </div>
+  </footer>
+
+  <!-- Panel + burbuja flotante de WhatsApp -->
+  <div class="wa-dock">
+    <section class="wa-panel" id="waPanel" aria-label="Acceso rápido a WhatsApp">
+      <div class="wa-panel-head">
+        <div>
+          <strong style="font-size:13px;">WhatsApp · Javier Zuloaga</strong>
+          <small>04142695990 · +58 414 269 5990</small>
+        </div>
+        <button class="wa-panel-close" id="waClose" type="button">Cerrar</button>
+      </div>
+      <div class="wa-panel-body">
+        <div class="wa-presets" id="waPresets">
+          <button
+            type="button"
+            class="wa-preset-btn active"
+            data-msg="Hola Javier, revisamos tu portafolio y nos gustaría conversar sobre una posición o liderazgo de marca donde tu criterio encaja."
+          >
+            Vacante / Equipo
+          </button>
+          <button
+            type="button"
+            class="wa-preset-btn"
+            data-msg="Hola Javier, vi tus casos y queremos una lectura honesta de nuestra marca, embudo o estrategia comercial."
+          >
+            Marca / Embudo
+          </button>
+          <button
+            type="button"
+            class="wa-preset-btn"
+            data-msg="Hola Javier, vi tu portafolio y me gustaría coordinar una llamada breve para conocer tu disponibilidad."
+          >
+            Llamada breve
+          </button>
+        </div>
+        <textarea class="wa-textarea" id="waText">Hola Javier, revisamos tu portafolio y nos gustaría conversar sobre una posición o liderazgo de marca donde tu criterio encaja.</textarea>
+        <div class="wa-panel-actions">
+          <a
+            class="wa-go"
+            id="waLaunch"
+            href="https://wa.me/584142695990?text=Hola%20Javier%2C%20revisamos%20tu%20portafolio%20y%20nos%20gustar%C3%ADa%20conversar%20sobre%20una%20posici%C3%B3n%20o%20liderazgo%20de%20marca%20donde%20tu%20criterio%20encaja."
+            target="_blank"
+            rel="noopener noreferrer"
+          >
+            Abrir chat en WhatsApp
+          </a>
+          <button class="wa-copy" id="waCopy" type="button">
+            Copiar mensaje / número
+          </button>
+        </div>
+        <div class="wa-note" id="waNote">Respondo directo por WhatsApp sin rodeos.</div>
+      </div>
+    </section>
+    <button class="wa-bubble" id="waToggle" type="button" aria-expanded="false" aria-controls="waPanel">
+      <span class="wa-dot" aria-hidden="true"></span>
+      <span>WhatsApp</span>
+    </button>
+  </div>
+
+  <div class="drawer-backdrop" id="drawerBackdrop" aria-hidden="true">
+    <aside class="drawer" role="dialog" aria-modal="true" aria-labelledby="drawerTitle">
+      <div style="display:flex;justify-content:space-between;align-items:center;gap:12px;">
+        <div class="drawer-brand-head">
+          <div id="drawerLogo" class="logo-slot lg"></div>
+          <h3 id="drawerTitle">Marca</h3>
+        </div>
+        <button class="filter-btn" id="closeDrawer" type="button">Cerrar</button>
+      </div>
+      <div id="drawerSector" class="brand-sector" style="margin-top:0;"></div>
+      <p id="drawerDesc" style="color:var(--muted);font-size:14px;"></p>
+      <div class="tabs" role="tablist">
+        <button class="tab active" type="button" data-tab="master">Master Graphic</button>
+        <button class="tab" type="button" data-tab="social">Social / Performance</button>
+        <button class="tab" type="button" id="crmTabBtn" data-tab="crm">CRM / Funnel</button>
+      </div>
+      <div class="card" style="background:var(--bg);font-size:14px;">
+        <div class="carousel" id="drawerCarousel"></div>
+        <div id="drawerTabDetail"></div>
+      </div>
+    </aside>
+  </div>
+
+  <script>
+    const DEFAULT_CRM = {
+      capture: 'Centralización de leads desde formularios, WhatsApp comercial y pauta.',
+      pipeline: 'Semaforización por etapas: Nuevo lead, Contactado, Visita/Propuesta y Cierre.',
+      automation: 'Nutrición escalonada, envío de fichas y reactivación con trazabilidad de origen.'
+    };
+
+    const CASE_GROUPS = [
+      {
+        id: 'brandes', category: 'grupo', open: false,
+        title: 'Grupo Brandes (2022–2024)',
+        brands: [
+          {
+            tag: '+Inmuebles · Hub', name: '+Inmuebles', initials: '+I',
+            logo: 'assets/logos/mas-inmuebles.png',
+            sector: 'Real Estate & Centros Comerciales · Venezuela',
+            summary: 'Agencia inmobiliaria con respaldo de 42 años enfocada en locales comerciales, franquicias y vivienda.',
+            impact: 'Arquitectura comercial multi-plaza, fichas Wasi y automatización de 5 correos.',
+            hasCaseStudy: true, hasCrm: true,
+            master: {
+              context: 'Unificar posicionamiento institucional y captación comercial en plazas de alto tráfico.',
+              execution: 'Value Brand Ideal, 4 Buyer Personas (A–A+ y B), arquetipos (Foco, Ancla, Apoyo) y piezas por rubro.',
+              outcome: 'Mayor claridad de propuesta para arrendatarios e inversionistas.'
+            },
+            social: {
+              context: 'Distribución de presupuesto USD y co-branding en @masinmueblesve y Marketplace.',
+              execution: 'Priorización de plazas top (Torre Bayona, Parque Aviadores, Las Camelias, Av. Miranda) y remarketing.',
+              outcome: 'Lectura centralizada de clics, consultas y pauta por ubicación.'
+            },
+            crm: {
+              capture: 'Catálogo sincronizado en Wasi (masinmueblesvzla.inmo.co) y perfilamiento por metraje/rubro.',
+              pipeline: 'Semaforización por etapa del Customer Journey y asignación por plaza.',
+              automation: 'Secuencia escalonada de bienvenida y seguimiento hasta visita o cierre.'
+            },
+            slides: {
+              master: [
+                { src: 'assets/piezas/mas-inmuebles-master-propuesta-comercial.png', note: 'Propuesta comercial, paleta base/acento/apoyo (#122220, #E18D46, #E7B389) y promesa: "Transformamos tus objetivos comerciales en triunfo."' },
+                { src: 'assets/piezas/mas-inmuebles-locales-yoga-bienestar.png', note: 'Locales disponibles / Oficinas profesionales · Segmento Yoga / Bienestar.' },
+                { src: 'assets/piezas/mas-inmuebles-locales-consultorio-medico.png', note: 'Locales disponibles / Oficinas profesionales · Segmento Consultorio Médico.' },
+                { src: 'assets/piezas/mas-inmuebles-locales-estudio-abogados.png', note: 'Locales disponibles / Oficinas profesionales · Segmento Estudio de Abogados.' },
+                { src: 'assets/piezas/mas-inmuebles-locales-nutricionista-salud.png', note: 'Locales disponibles / Oficinas profesionales · Segmento Nutricionista / Salud.' }
+              ],
+              social: [
+                { src: 'assets/piezas/mas-inmuebles-social-plan-publicaciones.png', note: 'Social Media · Plan de Publicaciones en @masinmueblesve y piezas de captación.' },
+                { src: 'assets/piezas/mas-inmuebles-social-reels-promocionales.png', note: 'Reels y videos promocionales, grilla y co-branding en plazas.' },
+                { src: 'assets/piezas/mas-inmuebles-social-planificacion-ads.png', note: 'Planificación de anuncios pagos (Ads) y pauta digital.' },
+                { src: 'assets/piezas/mas-inmuebles-social-presupuestos-usd.png', note: 'Distribución de presupuestos $$$ USD por centro comercial y plaza.' }
+              ]
+            }
+          },
+          {
+            tag: 'Centro Comercial', name: 'Parque Morichal', initials: 'PM',
+            logo: 'assets/logos/parque-morichal.png',
+            sector: 'Centro Comercial · Maturín',
+            summary: 'Centro comercial en Maturín con plan Social Media coordinado junto a Infintua.',
+            impact: 'Crecimiento de 13.4K a 15.9K seguidores en IG e integración con WhatsApp CCPM.',
+            hasCaseStudy: true, hasCrm: false,
+            master: {
+              context: 'Consolidar cercanía local y vitrina de locatarios con respaldo de +Inmuebles.',
+              execution: 'Arquetipo El Amigo y 4 pilares: SOMOS, Locatarios, Gentilicio y Oferta.',
+              outcome: 'Coherencia entre activaciones físicas, señalética y comunidad.'
+            },
+            social: {
+              context: 'Activación de tráfico, talleres y captación de locales en @parquemorichal.',
+              execution: 'Reels de experiencia, stickers interactivos y catálogo QR en WhatsApp Business.',
+              outcome: 'Seguimiento post-atención y mayor conversión de consultas.'
+            },
+            slides: {
+              master: [
+                { src: 'assets/piezas/parque-morichal-master-identidad.png', note: 'Promesa de marca ("El lugar dónde quieres estar") y acceso de Parque Morichal.' },
+                { src: 'assets/piezas/parque-morichal-master-arquetipo-amigo.png', note: 'Arquetipo de Marca: Amigo y KPIs (Acciones, Leads, Afluencia, Alcance).' },
+                { src: 'assets/piezas/parque-morichal-master-pilar-locatarios.png', note: 'Pilar de contenido: Locatarios (ubicación, productos y servicios).' },
+                { src: 'assets/piezas/parque-morichal-master-pilar-marca.png', note: 'Pilar de contenido: Marca (campaña SOMOS y mensajes de identidad).' },
+                { src: 'assets/piezas/parque-morichal-master-maturines.png', note: 'Pilar de contenido: Maturinés (gentilicio y expresiones locales).' }
+              ],
+              social: [
+                { src: 'assets/piezas/parque-morichal-social-grilla-canales.png', note: 'Marketing de contenido y grilla en Instagram, Facebook y WhatsApp.' },
+                { src: 'assets/piezas/parque-morichal-social-promocion-alianzas.png', note: 'Promoción, talleres y alianzas locales en redes.' },
+                { src: 'assets/piezas/parque-morichal-social-reels-experiencia.png', note: 'Reels y videos en formato marketing de experiencia.' },
+                { src: 'assets/piezas/parque-morichal-social-stickers-interaccion.png', note: 'Stickers interactivos para evaluar y mostrar atención al cliente.' },
+                { src: 'assets/piezas/parque-morichal-social-whatsapp-business.png', note: 'WhatsApp Business CCPM: catálogo, estados, listas y grupo de locatarios.' }
+              ]
+            }
+          },
+          {
+            tag: 'Centro Comercial', name: 'C.C. Global', initials: 'GL',
+            logo: 'assets/logos/cc-global.png',
+            sector: 'Centro Comercial · Maracay',
+            summary: 'Plaza en Av. Bolívar Este con co-branding de locatarios, salud y captación de locales.',
+            impact: '827 clics en 7 días en publicaciones inmobiliarias y casos de adecuación.',
+            hasCaseStudy: true, hasCrm: false,
+            master: {
+              context: 'Articular retail, salud y locales móviles bajo #ExperienciaGlobal.',
+              execution: 'Piezas de co-branding con anclas y evidencia de entrega comercial.',
+              outcome: 'Mayor tracción para locales y puntos móviles gestionados en Wasi.'
+            },
+            social: {
+              context: 'Comunidad @ccglobalmaracay (14.5K seguidores) y difusión cruzada.',
+              execution: 'Reels de rubros, carruseles educativos y pauta geolocalizada.',
+              outcome: 'Puente directo entre tráfico orgánico y consultas de arrendamiento.'
+            },
+            slides: {
+              master: [
+                { src: 'assets/piezas/cc-global-master-captacion-locales.png', note: 'Captación comercial con +Inmuebles: "¿Por qué tener tu negocio en C.C. Global?"' },
+                { src: 'assets/piezas/cc-global-master-fachada-bolivar-este.png', note: 'Posicionamiento y fachada en Av. Bolívar Este junto a MultiMax, Filux y FarmaMax.' },
+                { src: 'assets/piezas/cc-global-master-farmamax-madres.png', note: 'Co-branding y activación promocional con FarmaMax (Día de las Madres).' },
+                { src: 'assets/piezas/cc-global-master-pasillo-servicios.png', note: 'Recorrido interior, señalética y variedad de servicios en C.C. Global.' },
+                { src: 'assets/piezas/cc-global-master-perfil-20-salud.png', note: 'Co-branding de salud preventiva y diagnóstico (Perfil 20).' }
+              ],
+              social: [
+                { src: 'assets/piezas/cc-global-social-plan-publicaciones.png', note: 'Social Media · Plan de Publicaciones en @ccglobalmaracay (906 posts · 14,5 mil seguidores).' },
+                { src: 'assets/piezas/cc-global-social-reels-incentivos-visitantes.png', note: 'Reels e incentivos a visitantes: Global Bike Zone, MultiMax Store y La Jungla.' },
+                { src: 'assets/piezas/cc-global-social-vamos-de-shopping.png', note: 'Campaña de tráfico y retención: "Vamos de Shopping" en C.C. Global.' },
+                { src: 'assets/piezas/cc-global-social-carrusel-comparacion.png', note: 'Carrusel educativo de comunidad y bienestar: "¿Cómo superar la comparación?"' },
+                { src: 'assets/piezas/cc-global-social-locales-mas-inmuebles.png', note: 'Captación inmobiliaria y co-branding con +Inmuebles: "Locales disponibles C.C. Global".' }
+              ]
+            }
+          },
+          {
+            tag: 'Centro Comercial', name: 'C.C. Las Camelias', initials: 'LC',
+            logo: 'assets/logos/cc-las-camelias.png',
+            sector: 'Centro Comercial · Av. Las Delicias, Maracay',
+            summary: 'Plaza de salud, servicios y gastronomía con 12.7% de peso en la mezcla de +Inmuebles.',
+            impact: 'Parrilla de co-branding con salud diagnóstica, banca y locales adaptables.',
+            hasCaseStudy: true, hasCrm: false,
+            master: {
+              context: 'Posicionar conveniencia médica y comercial en el eje Las Delicias.',
+              execution: 'Piezas de arrendamiento por formato y vitrina de aliados.',
+              outcome: 'Claridad de oferta para operadores de salud y comercio.'
+            },
+            social: {
+              context: 'Grilla @cclascamelias con contenidos educativos y operación diaria.',
+              execution: 'Carruseles preventivos, horarios y piezas de captación inmobiliaria.',
+              outcome: 'Mayor utilidad de guardado y derivación a contacto.'
+            },
+            slides: {
+              master: [
+                { src: 'assets/piezas/cc-las-camelias-master-3-locales-disponibles.png', note: 'Captación comercial con +Inmuebles: "3 locales que se adaptan a tu negocio en C.C Las Camelias".' },
+                { src: 'assets/piezas/cc-las-camelias-master-horario-8am.png', note: 'Posicionamiento y operación en Av. Las Delicias: "Conoce nuestro horario · Abrimos a partir de las 8:00 AM".' }
+              ],
+              social: [
+                { src: 'assets/piezas/cc-las-camelias-social-feed-grid.png', note: 'Arquitectura de feed y rubros en @cclascamelias (salud, gastronomía, gimnasios y locales).' },
+                { src: 'assets/piezas/cc-las-camelias-social-stories-captacion-b2b.png', note: 'Stories centradas en captación B2B y co-branding con +Inmuebles ("Juntos somos +").' }
+              ]
+            }
+          },
+          {
+            tag: 'Centro Comercial', name: 'Parque Los Aviadores', initials: 'LA',
+            logo: 'assets/logos/parque-los-aviadores.png',
+            sector: 'Centro Comercial · Área Metropolitana',
+            summary: 'Complejo comercial de gran formato con anclas de retail, gastronomía y servicios en el área metropolitana.',
+            impact: 'Referencia institucional en cartera metropolitana.',
+            hasCaseStudy: false, hasCrm: false
+          },
+          {
+            tag: 'Centro Comercial', name: 'Multicentro Piso 1', initials: 'M1',
+            logo: 'assets/logos/multicentro-piso-1.png',
+            sector: 'Centro Comercial · Parque Aragua, Maracay',
+            summary: 'Mini centro comercial con moda, estética, tecnología y captación de locales con +Inmuebles.',
+            impact: 'Integración de vitrina de locatarios y piezas de disponibilidad comercial.',
+            hasCaseStudy: true, hasCrm: false,
+            master: {
+              context: 'Dinamizar rotación de locales y visibilidad de aliados en Parque Aragua.',
+              execution: 'Co-branding con +Inmuebles, piezas de disponibilidad comercial y mensajes de identidad.',
+              outcome: 'Base visual más limpia para captar arrendatarios y compradores.'
+            },
+            social: {
+              context: 'Plan @multicentropiso1 con piezas de moda, feed modular y contenido de branding.',
+              execution: 'Ganchos de moda y estética, grilla de aliados y llamados a disponibilidad.',
+              outcome: 'Conexión entre comunidad local y oferta de espacios.'
+            },
+            slides: {
+              master: [
+                { src: 'assets/piezas/multicentro-piso-1-master-identidad-handle.png', note: 'Identidad institucional y presencia social de @MULTICENTROPISO1.' },
+                { src: 'assets/piezas/multicentro-piso-1-master-locales-parque-aragua.png', note: 'Captación comercial con +Inmuebles: "Locales disponibles · Multicentro Piso 1 · C.C. Parque Aragua".' },
+                { src: 'assets/piezas/multicentro-piso-1-master-frase-actuar.png', note: 'Pieza maestra de marca: "¡No necesitas ser grande para actuar, pero necesitas actuar para ser grande!"' }
+              ],
+              social: [
+                { src: 'assets/piezas/multicentro-piso-1-social-moda-denim-jpl.png', note: 'Activación de locatarios y moda (JPL): "Nada que un denim no pueda solucionar".' },
+                { src: 'assets/piezas/multicentro-piso-1-social-feed-grid.png', note: 'Arquitectura del FEED: locales disponibles, moda, estética, accesorios y co-branding.' },
+                { src: 'assets/piezas/multicentro-piso-1-social-branding-bondades.png', note: 'Contenido de branding en Stories: "Bondades de Multicentro Piso 1" junto a +Inmuebles.' }
+              ]
+            }
+          },
+          {
+            tag: 'Centro Comercial / Torre', name: 'Torre Bayona', initials: 'TB',
+            logo: 'assets/logos/torre-bayona.png',
+            sector: 'Uso Mixto & Comercial · Av. Las Delicias, Maracay',
+            summary: 'Desarrollo de perfil residencial/corporativo y comercial sobre Av. Las Delicias con alta visibilidad.',
+            impact: 'Plaza de referencia en cartera corporativa.',
+            hasCaseStudy: false, hasCrm: false
+          },
+          {
+            tag: 'Grupo Brandes', name: 'BandePellet', initials: 'BP',
+            logo: 'assets/logos/bandepellet.png',
+            sector: 'Energía / Biocombustibles B2B',
+            summary: 'Solución de pellets y abastecimiento energético con enfoque técnico y comercial en cartera del grupo.',
+            impact: 'Referencia institucional en cartera del grupo.',
+            hasCaseStudy: false, hasCrm: false
+          }
+        ]
+      },
+      {
+        id: 'klikealo', category: 'agencia', open: false,
+        title: 'Klikealo LATAM (2018–2020)',
+        brands: [
+          {
+            tag: 'Fintech / E-commerce LATAM', name: 'Ligo', initials: 'LG',
+            logo: 'assets/logos/ligo.png',
+            sector: 'Fintech & E-commerce · Perú / LATAM (2018 · Home Office)',
+            summary: 'Manifiesto publicitario, concepto de campaña «Nación Ligo · Libertad Total», piezas maestras, 2 Buyer Personas (Viajera y Emprendedor) y propuesta de e-commerce sin ataduras bancarias.',
+            impact: 'Arquitectura de comunidad digital, voz de 7 atributos, objeciones resueltas de comisiones/uso global y alianzas de descuento (Ripley, Saga, Dunkin\').',
+            hasCaseStudy: true, hasCrm: true,
+            master: {
+              context: 'Romper la barrera tradicional de que acceder a una tarjeta requiere pertenecer a un banco y neutralizar objeciones clave (seguridad, uso en el extranjero, transferencias, gastos ocultos y compatibilidad web) para los perfiles de Lima.',
+              execution: 'Manifiesto «Libertad Total», sistema de voz con 7 atributos (Apasionado, Peculiar, Auténtico, Compañero, Educativo, Tecnológico, Amigable), emblema Nación Ligo, valla exterior y piezas maestras de cero comisiones/control online.',
+              outcome: 'Narrativa de alto contraste y consistencia verbal para posicionamiento en medios tradicionales y digitales, respaldada por referidos sociales y activaciones BTL/digitales por encima del ATL.'
+            },
+            social: {
+              context: 'Propuesta de e-commerce y experiencia multi-dispositivo calibrada para la Buyer Persona Viajera (25 años, S/ 1,750/mes, foco en viajes y compras online) y el Buyer Emprendedor (30 años, S/ 6,500/mes, abastecimiento en AliExpress y reducción de costos).',
+              execution: 'Despliegue multiformato (Canvas, Instagram Story, Display, E-book, Social Media, Blogs, Google/Social Ads y Landing Page), mockups de escritorio/móvil con recarga fácil y seguimiento por correo, SMS y WhatsApp.',
+              outcome: 'Acompañamiento visual y de conversión listo para validar beneficios de Nación Ligo, responder a la búsqueda previa en Google/redes y acelerar la adopción del e-commerce.'
+            },
+            crm: {
+              capture: 'Alta digital desde campañas «Nación Ligo», landing de beneficios y referidos de comunidad.',
+              pipeline: 'Registro, recarga inicial, primera compra en e-commerce y activación de alianzas.',
+              automation: 'Alertas de movimientos en tiempo real, campañas de recompra y beneficios por recurrencia.'
+            },
+            slides: {
+              master: [
+                { src: 'assets/piezas/ligo-master-manifiesto-libertad-total.png', note: 'Manifiesto Publicitario: «Hoy te devolvemos el poder para que con Ligo vivas en LIBERTAD TOTAL».' },
+                { src: 'assets/piezas/ligo-master-nacion-ligo-valla.png', note: 'Concepto de campaña y Master Graphic: emblema Nación Ligo y valla exterior «Hoy empezamos una revolución».' },
+                { src: 'assets/piezas/ligo-master-beneficios-sin-comisiones.png', note: 'Piezas maestras de propuesta: sin comisión por mantenimiento, transferencias y control 100% online.' }
+              ],
+              social: [
+                { src: 'assets/piezas/ligo-social-ecommerce-beneficios-app.png', note: 'Propuesta de E-commerce: escritorio + app móvil con recarga fácil y descuentos (Ripley, Saga, Dunkin\').' },
+                { src: 'assets/piezas/ligo-social-funnel-comunidad-conversion.png', note: 'Pieza sugerida de respaldo para embudo de captación y activación de comunidad Nación Ligo.' }
+              ]
+            }
+          },
+          {
+            tag: 'Retail / Moda', name: 'American Eagle', initials: 'AE',
+            logo: 'assets/logos/american-eagle.png',
+            sector: 'Moda & Retail · LATAM (2018 · Home Office)',
+            summary: 'Estrategia de medios digitales y optimización de campaña Performance para Panamá, Costa Rica, El Salvador, Guatemala, Rep. Dominicana y Curazao.',
+            impact: 'Pilares Captar/Nutrir/Fidelizar, 3 Buyer Personas, captación de leads de 4 campos, flujo CRM en 4 pasos y gobernanza de #AEJean.',
+            hasCaseStudy: true, hasCrm: true,
+            master: {
+              context: 'Posicionar la marca frente a competidores de moda (Zara, Bershka, Levi\'s) en 6 mercados regionales mediante Brand Building Digital.',
+              execution: 'Pilares Captar, Nutrir y Fidelizar; atributos (Calidad, Global Brand, Estilo, Juventud, Optimismo, Tendencia); tono (Simple, Cool, Cercano, Emocional, Informativo) y categorías de contenido (Producto, Orgánico, Campaña con #AEJean).',
+              outcome: 'Coherencia de marca, highlights de new arrivals y control de UGC bajo lineamientos corporativos.'
+            },
+            social: {
+              context: 'Optimización de tráfico y conversión para tres segmentos: Mom (Eloisa Rodríguez, ticket ~$100), Millennial (Manuel Torres) y Centennial (Luana Barrón).',
+              execution: 'Campañas orientadas a branding, tráfico a tienda física/digital, fidelización y posicionamiento; formularios interactivos (nombre, correo verificado, fecha de nacimiento, tienda preferida).',
+              outcome: 'Base de datos personalizada por plaza y activación de recompra en canales sociales.'
+            },
+            crm: {
+              capture: 'Formularios interactivos en campañas de conversión con nombre, correo verificado, fecha de nacimiento y tienda preferida.',
+              pipeline: 'Extracción diaria de leads, subida a CRM para primer contacto, segmentación por plaza/perfil y fidelización.',
+              automation: 'Incorporación inmediata a flujos de automation para personalización por cumpleaños, tienda y lanzamientos.'
+            },
+            slides: {
+              master: [
+                { src: 'assets/piezas/american-eagle-master-brand-building-tono.png', note: 'Ejes temáticos, Brand Building Digital y tono de comunicación de American Eagle Outfitters.' },
+                { src: 'assets/piezas/american-eagle-master-analisis-competencia.png', note: 'Análisis de la competencia en redes y comunicación orgánica (Zara y Levi\'s).' },
+                { src: 'assets/piezas/american-eagle-master-gobernanza-contenido.png', note: 'Categorías y distribución de contenido: Producto, Orgánico y Campaña (#AEJean).' }
+              ],
+              social: [
+                { src: 'assets/piezas/american-eagle-social-buyer-personas-etapas.png', note: 'Buyer Personas (Eloisa Rodríguez, Manuel Torres, Luana Barrón) y objetivos por etapa.' },
+                { src: 'assets/piezas/american-eagle-social-lead-gen-crm-flow.png', note: 'Captación de datos en 6 mercados y proceso integral de leads (1. Extracción, 2. CRM, 3. Segmentación, 4. Automatización).' }
+              ]
+            }
+          },
+          {
+            tag: 'Real Estate', name: 'Arval Developers', initials: 'AD',
+            logo: 'assets/logos/arval-developers.png',
+            sector: 'Desarrollo Inmobiliario · LATAM (2018 · Home Office)',
+            summary: 'Estrategia de Marketing Digital a través de campaña Performance: 3 ejes de mercado, Brand Building, tono, personificación, valor diferencial, acciones SMART, concepto «Passion leads our path» y distribución de contenido.',
+            impact: 'Segmento A/A+ (Panamá Ciudad 77%), 4 etapas de ejecución, proyectos Greenview, Panorama, Azalea y Bella Vita, y mezcla 30/50/20 (pauta 60/20/20).',
+            hasCaseStudy: true, hasCrm: true,
+            master: {
+              context: 'Consolidar respaldo, garantía y calidad en proyectos residenciales de alto valor para compradores locales e internacionales.',
+              execution: '3 ejes de mercado y Brand Building, tono y atributos clave, personificación (arquitecto 45 años), 6 pilares de valor diferencial, concepto «Passion leads our path» y piezas maestras por desarrollo.',
+              outcome: 'Identidad unificada y piezas maestras para Greenview Residences, Panorama, Azalea y Bella Vita.'
+            },
+            social: {
+              context: 'Captación de leads calificados y posicionamiento en audiencias A y A+ con foco en Panamá Ciudad.',
+              execution: 'Perfil de consumidor en Social Media, 4 etapas de acciones digitales (Google My Business, Search/Display/Lead Gen, referidos/Always On, KPIs) y reparto 30/50/20.',
+              outcome: 'Equilibrio entre generación de leads para proyectos y autoridad de marca en el mercado inmobiliario.'
+            },
+            crm: {
+              capture: 'Campañas de Lead Generation en Facebook e Instagram, Google Search & Display y landing pages por proyecto.',
+              pipeline: 'Etapa 1–2 (línea gráfica, brochures y captación) → Etapa 3 (referidos, e-mailing segmentado y Always On) → Etapa 4 (KPIs y soporte).',
+              automation: 'Flujos de Marketing Automation y nutrición por etapa del embudo para seguimiento de interesados.'
+            },
+            slides: {
+              master: [
+                { src: 'assets/piezas/arval-developers-master-mercado-brand-building.png', note: 'El Mercado y la Marca (3 ejes) y Brand Building de Arval Developers.' },
+                { src: 'assets/piezas/arval-developers-master-tono-comunicacion.png', note: 'Tono de comunicación y atributos clave de Arval Developers.' },
+                { src: 'assets/piezas/arval-developers-master-personificacion-valor.png', note: 'Personificación de marca y 6 pilares de valor diferencial.' },
+                { src: 'assets/piezas/arval-developers-master-concepto-passion.png', note: 'Concepto de campaña: «Passion leads our path · La pasión guía nuestro camino».' },
+                { src: 'assets/piezas/arval-developers-master-proyectos-greenview-panorama.png', note: 'Master Graphic · Greenview Residences y Panorama.' },
+                { src: 'assets/piezas/arval-developers-master-proyectos-azalea-bellavita.png', note: 'Master Graphic · Azalea y Bella Vita.' }
+              ],
+              social: [
+                { src: 'assets/piezas/arval-developers-social-perfil-consumidor.png', note: 'Perfil de consumidor en Social Media (Segmento A y A+).' },
+                { src: 'assets/piezas/arval-developers-social-acciones-digitales-etapas.png', note: 'Acciones digitales en 4 etapas y flujo de conversión.' },
+                { src: 'assets/piezas/arval-developers-social-distribucion-contenido.png', note: 'Categoría y distribución de contenido (30/50/20 y enfoque de pauta 60/20/20).' }
+              ]
+            }
+          },
+          {
+            tag: 'Náutica', name: 'Masport Marine', initials: 'MM',
+            logo: 'assets/logos/masport-marine.png',
+            sector: 'Equipamiento Náutico · LATAM (2018–2020 · Klikealo)',
+            summary: 'Estrategia de marketing digital para nicho náutico: identidad Maspor Marine, auditoría PageSpeed (79), definición de target (Top Level, Nuevo Rico, Nueva Generación), ecosistema digital y acciones multicanal.',
+            impact: 'Oportunidades de carga (0,84 s en imágenes/próxima generación), alcances estimados y plan SEO/Social/Email con Sea Test.',
+            hasCaseStudy: true, hasCrm: true,
+            master: {
+              context: 'Identidad de marca, diagnóstico técnico en Google PageSpeed Insights (puntaje 79) y lectura de segmentos clave para soluciones marinas.',
+              execution: 'Presentación de marca, oportunidades de optimización (tamaño, formatos, codificación y renderizado), perfiles Top Level (30–60) y Nuevo Rico (40–60) y matriz de alcances estimados.',
+              outcome: 'Base técnica y de audiencia clara para reducir fricción antes de cotizar o agendar un Sea Test.'
+            },
+            social: {
+              context: 'Ecosistema digital (Web, Mailing & Automation, Inbound Marketing, Plataformas Sociales) y ejecución operativa.',
+              execution: 'SEO, píxel de Facebook/Analytics, pop-up de Sea Test, grilla en Facebook/Instagram/LinkedIn, historias de lifestyle y correos por etapa del Customer Journey.',
+              outcome: 'Coordinación de contenidos web/social, manual de marca y seguimiento hasta fidelización.'
+            },
+            crm: {
+              capture: 'Formularios en web, descarga de folletos, pop-up de Sea Test y campañas en Search, Display, Facebook, Instagram y LinkedIn.',
+              pipeline: 'Atracción, educación/consideración, solicitud de Sea Test, cierre y fidelización.',
+              automation: 'Envío de correos por etapa del Customer Journey, invitación personalizada al Sea Test, agradecimiento y manual de usuario.'
+            },
+            slides: {
+              master: [
+                { src: 'assets/piezas/masport-marine-master-identidad.png', note: 'Identidad visual de Maspor Marine.' },
+                { src: 'assets/piezas/masport-marine-master-situacion-pagespeed.png', note: 'Situación Actual · Google PageSpeed Insights (79) y tabla de oportunidades.' },
+                { src: 'assets/piezas/masport-marine-master-target-alcances.png', note: 'Definición del Target (Top Level y Nuevo Rico) y matriz de alcances estimados.' }
+              ],
+              social: [
+                { src: 'assets/piezas/masport-marine-social-ecosistema-digital.png', note: 'Ecosistema Digital: Web, Mailing & Automation, Inbound Marketing y Plataformas Sociales.' },
+                { src: 'assets/piezas/masport-marine-social-acciones-digitales.png', note: 'Acciones Digitales (SEO, Social, Email/Sea Test) y métricas de entregables.' }
+              ]
+            }
+          },
+          {
+            tag: 'Hogar', name: 'Pinturas Goldfish', initials: 'PG',
+            logo: 'assets/logos/pinturas-goldfish.png',
+            sector: 'Recubrimientos & eCommerce · Perú / LATAM (2018 · Home Office)',
+            summary: 'Campaña de Marketing Digital con enfoque en Branding & Performance: Value Brand Ideal (30+ años, certificaciones COV), tono, líneas de producto, fases del Buyer Persona con Mautic, segmentos de promoción y remarketing.',
+            impact: 'Distribución de contenido 45% Producto & Servicios, 35% Branding, 15% Editoriales y 5% Laboratorio, más flujo SEM/CRM/Remarketing.',
+            hasCaseStudy: true, hasCrm: true,
+            master: {
+              context: 'Consolidar identidad, respaldo técnico COV, beneficios funcionales/emocionales y presencia comercial en hogares, oficinas y empresas.',
+              execution: 'Portada de campaña, Value Brand Ideal y tono (Inspiradora, Informativa, Alegre, Honesta, Cercana, Polifacética), vitrina de productos/contenido y mezcla 45/35/15/5 + Eventuales.',
+              outcome: 'Sistema visual y editorial coherente para conectar elección de color, especificaciones y cierre.'
+            },
+            social: {
+              context: 'Recorrido de captación, nutrición y recompra multicanal (Facebook, Instagram, LinkedIn, Pinterest, YouTube, Google Ads, Magento y blog).',
+              execution: 'Tácticas por fase del Buyer Persona (Atraer, Estimular, Convertir, Fidelizar), promociones para Hogar y Oficinas/Proyectos Inmobiliarios y estrategia de remarketing.',
+              outcome: 'Continuidad entre anuncios sociales/SEM, landing pages, workflows en Mautic y cierre/fidelización.'
+            },
+            crm: {
+              capture: 'Tráfico desde Search/Display, redes sociales, blog y landing pages hacia catálogo y conversión online/offline.',
+              pipeline: 'Desconocidos → Interesados → Leads (Lead Scoring & Nurturing) → Clientes → Promotores.',
+              automation: 'Workflows en Mautic para carrito abandonado, wishlist, recompra/post-venta, remarketing y encuestas (CES/NPS).'
+            },
+            slides: {
+              master: [
+                { src: 'assets/piezas/pinturas-goldfish-master-portada-campana.png', note: 'Campaña de Marketing Digital con enfoque en Branding & Performance para la marca Goldfish.' },
+                { src: 'assets/piezas/pinturas-goldfish-master-vbi-tono.png', note: 'Value Brand Ideal (30+ años, COV, Hogares/Oficinas/Empresas) y Tono de comunicación.' },
+                { src: 'assets/piezas/pinturas-goldfish-master-productos-contenido.png', note: 'Página web, líneas de producto (Advance, Baños & Cocinas, Teja Color) y piezas de contenido.' },
+                { src: 'assets/piezas/pinturas-goldfish-master-distribucion-contenido.png', note: 'Distribución de contenido: 45% Producto & Servicios, 35% Branding, 15% Editoriales, 5% Laboratorio y Eventuales.' }
+              ],
+              social: [
+                { src: 'assets/piezas/pinturas-goldfish-social-buyer-journey-mautic.png', note: 'Fases de Viaje del Buyer Persona, tácticas por etapa, canales propios/pagados y workflows en Mautic.' },
+                { src: 'assets/piezas/pinturas-goldfish-social-segmento-promociones.png', note: 'Segmento de Promociones: Ambientes para el Hogar y Ambientes para Oficinas & Proyectos Inmobiliarios.' },
+                { src: 'assets/piezas/pinturas-goldfish-social-remarketing-funnel.png', note: 'Estrategia por Remarketing: Search/Display → Landing → CRM → Remarketing y secuencia de 4 pasos.' }
+              ]
+            }
+          },
+          {
+            tag: 'Gaming', name: 'VSG Gaming', initials: 'VSG',
+            logo: 'assets/logos/vsg-gaming.png',
+            sector: 'Hardware, Gadgets & E-commerce · Latinoamérica (2019 · Home Office)',
+            summary: 'Plan de lanzamiento, estrategia digital y e-commerce para VSG en Latinoamérica: 12 ejes temáticos, Brand Ideal, análisis de competencia (Razer & Redragon), Brand Building Digital, estrategias 01–03, distribución 30/30/20/15/5, KPIs (Mautic/CRM), manifiesto «Passion Starts Here», parrilla semanal y remarketing.',
+            impact: '9 piezas actualizadas (5 Master y 4 Social) con flujo secuencial de remarketing (01–06).',
+            hasCaseStudy: true, hasCrm: true,
+            master: {
+              context: 'Posicionar a VSG en la comunidad gamer latinoamericana e incrementar ingresos vía e-commerce frente a Razer (NSC A) y Redragon (NSC A, B, C).',
+              execution: 'Objetivos, Brand Ideal («Existe para llevar tu experiencia de juego a otro nivel»), beneficios funcionales/emocionales, tono y Brand Building Digital, estrategias 01–03 (Pre-Lanzamiento/Intriga, Branding/RSC, Experiencial, Combinación y Offline>Online), distribución 30% Branding · 30% Producto · 20% Ambiente · 15% Editoriales · 5% Laboratorio y manifiesto «PASSION STARTS HERE».',
+              outcome: 'Arquitectura integral de lanzamiento, diferenciación competitiva y conexión directa con e-commerce.'
+            },
+            social: {
+              context: 'Activar comunidad gamer en Facebook e Instagram con transición de intriga a lanzamiento y streams en vivo.',
+              execution: 'Presencia digital (Intriga/Lanzamiento + #Helius y PAPITA / Mariano Caneda en vivo 9 PM) y parrilla Lunes–Sábado (GIF/JPG) con copies de comunidad.',
+              outcome: 'Continuidad narrativa entre intriga, activación en vivo, retargeting y conversión.'
+            },
+            crm: {
+              capture: 'Prospectos captados por SEO, Display, Remarketing, Social Media, CRM/Smart, Email Marketing (Mautic) y campañas.',
+              pipeline: 'Intermedias (tráfico web/e-commerce, mix de eje temático, descargas de ebook/contenido, alcance) → Prospectos → Conversión/Recompra.',
+              automation: 'Remarketing Secuencial (2 semanas tras visitar landing) + Remarketing Dinámico (stock, precio anterior/actual, cuenta atrás) y tickets con score points.'
+            },
+            slides: {
+              master: [
+                { src: 'assets/piezas/vsg-master-portada-lanzamiento_2.jpg', note: 'Plan de Lanzamiento · Estrategia Digital & E-commerce VSG (2019) y 12 ejes temáticos.' },
+                { src: 'assets/piezas/vsg-master-brand-core-ideal_2.png', note: 'Estrategia de Marca: Brand Ideal ("Existe para llevar tu experiencia de juego a otro nivel"), beneficios funcionales/emocionales, razón para creer y segmento.' },
+                { src: 'assets/piezas/vsg-master-ecommerce-mockup_2.jpg', note: 'E-commerce Latinoamérica: mockup de escritorio con lanzamientos destacados (Helius Headset, Spectre, Mouse).' },
+                { src: 'assets/piezas/vsg-master-distribucion-crm-funne_2.png', note: 'Distribución de Contenidos (Branding 30%, Producto 30%, Ambiente 20%, Editoriales 15%, Laboratorio 5%) y Etapas del Embudo CRM.' },
+                { src: 'assets/piezas/vsg-master-passion-starts-here_2.jpg', note: 'Manifiesto Publicitario y Concepto de Campaña: «PASSION STARTS HERE».' }
+              ],
+              social: [
+                { src: 'assets/piezas/vsg-social-intriga-lanzamiento-fb_2.png', note: 'Presencia Digital · Campaña de Lanzamiento: Intriga (Facebook), Lanzamiento (Facebook) y Contenido Social.' },
+                { src: 'assets/piezas/vsg-social-helius-p4pita-live_2.png', note: 'Estrategia de Lanzamiento: #Helius y P4PITA / Mariano Caneda en vivo (9 PM).' },
+                { src: 'assets/piezas/vsg-social-calendario-semanal_2.jpg', note: 'Contenido de Social Media · Calendario Semanal (Lunes a Sábado).' },
+                { src: 'assets/piezas/vsg-social-remarketing-secuencial_2.jpg', note: 'Flujo Secuencial de Remarketing (01 Visita Web a 06 Anuncio Dinámico).' }
+              ]
+            }
+          },
+          {
+            tag: 'Automotriz', name: 'Volvo', initials: 'VL',
+            logo: 'assets/logos/volvo.png',
+            sector: 'Automotriz · Manual de Marca (Dealers) · Volvo Group Perú',
+            summary: 'Manual básico de uso de marcas (febrero 2019) para Volvo Group y concesionarios: arquitectura de 8 marcas, zonas libres, tamaños mínimos y reglas de oro.',
+            impact: 'Gobernanza de identidad para Volvo Group, Word Mark, Iron Mark, Volvo Penta, Mack Trucks, UD Trucks, SDLG y Seminuevos Volvo.',
+            hasCaseStudy: true, hasCrm: true,
+            master: {
+              context: 'Estandarizar la aplicación de las marcas de Volvo Group Perú y sus dealers en piezas impresas y digitales a nivel nacional.',
+              execution: 'Definición de logotipos por división, tamaños mínimos (12–43 mm), zonas libres obligatorias, ubicaciones de dealer y restricciones de uso/co-branding.',
+              outcome: 'Coherencia gráfica, legal y de marca en todo el ecosistema comercial del grupo.'
+            },
+            social: {
+              context: 'Consideración de marca y captación de pruebas de manejo.',
+              execution: 'Segmentación por perfil de compra.',
+              outcome: 'Mejor seguimiento de citas.'
+            },
+            crm: DEFAULT_CRM,
+            slides: {
+              master: [
+                { src: 'assets/piezas/volvo-master-portada-manual.png', note: 'Manual básico de uso de marcas · Volvo Group.' },
+                { src: 'assets/piezas/volvo-master-cuando-usar-logotipos.png', note: '¿Cuándo usar cada logotipo? Volvo Group, Word Mark, Iron Mark, Volvo Penta, Mack Trucks, UD Trucks, SDLG y Seminuevos Volvo.' },
+                { src: 'assets/piezas/volvo-master-evolucion-normativa-marcas.png', note: 'Evolución Iron Mark, tamaños mínimos/zonas libres (Volvo Group 19 mm, Volvo Penta 26.5 mm, UD Trucks 43 mm) y restricciones de Mack Trucks.' }
+              ],
+              social: [
+                { src: 'assets/piezas/volvo-social-branding-consideracion-futuro.png', note: 'Consideración de marca y posicionamiento escandinavo: «El futuro se conduce con seguridad».' },
+                { src: 'assets/piezas/volvo-social-campana-test-drive-principal.png', note: 'Pieza principal de campaña para captación de pruebas de manejo: «Vive la experiencia Volvo · Reserva tu prueba de manejo».' }
+              ]
+            }
+          }
+        ]
+      },
+      {
+        id: 'intersad', category: 'b2b', open: false,
+        title: 'InterSad Offshore Services & Infrastruktur (2016–2018)',
+        brands: [
+          {
+            tag: 'B2B Offshore', name: 'Offshore Services', initials: 'OS',
+            logo: 'assets/logos/intersad-offshore.png',
+            sector: 'Ingeniería Offshore & Seguridad ATEX · Home Office',
+            summary: 'Campaña digital con VBI, Golden Circle, Buyer Journey técnico, sistema Master Graphic "Do More, Feel Safer" y ciclo CRM/Remarketing.',
+            impact: 'Arquitectura B2B de 24/7, certificación ATEX/A.I.S., piezas display/landing y trazabilidad de consulta.',
+            hasCaseStudy: true, hasCrm: true,
+            master: {
+              context: 'Traducir operaciones costa afuera y atmósferas explosivas en confianza corporativa.',
+              execution: 'VBI, Golden Circle, pilares (Seguridad, Confianza, Servicio, Innovación), kit "Do More, Feel Safer" y ciclo digital.',
+              outcome: 'Alineación entre ingeniería, piezas display/landing y seguimiento comercial.'
+            },
+            social: {
+              context: 'Captación de gerencias técnicas, compras y seguridad industrial.',
+              execution: 'Buyer Journey (Exploración, Consideración, Decisión), banners/stories y retargeting B2B.',
+              outcome: 'Mayor claridad técnica antes de cotizar equipos y monitoreo.'
+            },
+            crm: {
+              capture: 'Formularios de consulta técnica en landing y piezas display.',
+              pipeline: 'Exploración ATEX, validación de requisitos, propuesta y cierre.',
+              automation: 'Telemarketing, email marketing y remarketing por etapa del ciclo.'
+            },
+            slides: {
+              master: [
+                { src: 'assets/piezas/intersad-offshore-master-portada-bvi.png', note: 'Portada de plataforma, VBI y pilares de marca.' },
+                { src: 'assets/piezas/intersad-offshore-master-golden-circle.png', note: 'Golden Circle y emblema de ingeniería offshore.' },
+                { src: 'assets/piezas/intersad-offshore-master-do-more-kit.png', note: 'Master Graphic: "Do More, Feel Safer" y landing de consulta.' },
+                { src: 'assets/piezas/intersad-offshore-master-ciclo-digital.png', note: 'Ciclo digital: tráfico, landing, CRM, retención y remarketing.' }
+              ],
+              social: [
+                { src: 'assets/piezas/intersad-offshore-social-journey-atex.png', note: 'Buyer Persona y Buyer’s Journey técnico: Exploración, Consideración y Decisión (ATEX, A.I.S. y monitoreo).' }
+              ]
+            }
+          },
+          {
+            tag: 'B2B Infraestructura', name: 'Infrastruktur', initials: 'IN',
+            logo: 'assets/logos/intersad-infrastruktur.png',
+            sector: 'Real Estate & Construcción · Deutsche Qualität',
+            summary: 'Lanzamiento digital con research móvil (+67.29%), Buyer Personas extranjero y local, mix temático (30/30/20/15) y portal/CRM.',
+            impact: 'Estrategia segmentada para Mérida/Yucatán/Quintana Roo y mercados internacionales con campaña "...es posible".',
+            hasCaseStudy: true, hasCrm: true,
+            master: {
+              context: 'Posicionar estándares constructivos internacionales y exclusividad inmobiliaria.',
+              execution: 'VBI, pilares, campaña "...es posible", pieza "¿La casa de tus sueños?" y arquitectura de portal/CRM.',
+              outcome: 'Base unificada para captación de inversión local y extranjera.'
+            },
+            social: {
+              context: 'Comportamiento de búsqueda en línea y segmentación por motivo de compra.',
+              execution: 'Buyer Personas extranjero vs. local, insights de plaza y mix de ejes temáticos.',
+              outcome: 'Mensajes diferenciados por retiro, seguridad, plusvalía y estilo de vida.'
+            },
+            crm: {
+              capture: 'Portal inmobiliario, campañas Search/Display y landing pages por perfil.',
+              pipeline: 'Atracción, perfilamiento de comprador, asesoría personalizada y cierre.',
+              automation: 'CRM, telemarketing y audiencias de remarketing para recuperación.'
+            },
+            slides: {
+              master: [
+                { src: 'assets/piezas/intersad-infrastruktur-master-identidad.png', note: 'Identidad corporativa InterSad Infrastruktur · Deutsche Qualität in der Bauindustrie.' },
+                { src: 'assets/piezas/intersad-infrastruktur-master-bvi-pilares.png', note: 'Value Branding Ideal (BVI), beneficios, razones para creer y pilares de campaña.' },
+                { src: 'assets/piezas/intersad-infrastruktur-master-casa-suenos.png', note: 'Master Graphic: "¿La casa de tus sueños?" y campaña "...es posible".' },
+                { src: 'assets/piezas/intersad-infrastruktur-master-portal-crm.png', note: 'Plan de estrategia digital, vinculación sobre resultados y Portal Infrastruktur.' }
+              ],
+              social: [
+                { src: 'assets/piezas/intersad-infrastruktur-social-comportamiento-consumidor.png', note: 'Comportamiento del consumidor: +67.29% en búsquedas de inmuebles y preferencia móvil (95%).' },
+                { src: 'assets/piezas/intersad-infrastruktur-social-buyer-personas.png', note: 'Buyer Persona comparativo: Comprador Extranjero y Comprador Local.' },
+                { src: 'assets/piezas/intersad-infrastruktur-social-mix-ejes-tematicos.png', note: 'Mix de ejes temáticos (30/30/20/15), formatos y temas transversales.' }
+              ]
+            }
+          }
+        ]
+      },
+      {
+        id: 'sistemex', category: 'agencia', open: false,
+        title: 'Sistemex (2017)',
+        brands: [
+          {
+            tag: 'Agencia aliada', name: 'Salvatore', initials: 'SL',
+            logo: 'assets/logos/salvatore.png',
+            sector: 'E-commerce & Joyería · Home Office',
+            summary: 'Propuesta digital y comercial con BVI, Buyer Persona/Journey, racional editorial y piezas VIP/Social.',
+            impact: 'Sistema de identidad de lujo accesible, campaña "Un pasado de reinas" y mockups multi-dispositivo.',
+            hasCaseStudy: true, hasCrm: true,
+            master: {
+              context: 'Posicionamiento de joyería de alta calidad con acceso VIP y diseño contemporáneo.',
+              execution: 'Value Brand Ideal, pilares (Calidad, Exclusividad, Accesibilidad), racional creativo y piezas VIP.',
+              outcome: 'Identidad coherente en banners, piezas editoriales y acceso digital.'
+            },
+            social: {
+              context: 'Captación de compradores de regalo, aniversarios y piezas de temporada.',
+              execution: 'Buyer Journey (Reconocimiento, Consideración, Decisión) y campaña "Tu turno de brillar".',
+              outcome: 'Aumento de visitas al e-commerce de la marca, optimización de piezas gráficas y plan de Social Media, junto con el posicionamiento en motores de búsqueda mediante palabras clave integradas a la campaña y al concepto creativo.'
+            },
+            crm: {
+              capture: 'Tráfico orgánico y de pago desde palabras clave de campaña, acceso VIP, formularios de catálogo y Social Media hacia el e-commerce.',
+              pipeline: 'Interés por pieza o término de búsqueda, selección de colección/talla/modelo, asesoría directa y cierre.',
+              automation: 'Etiquetado por origen (SEO, VIP o pauta), envío de catálogo de temporada y seguimiento en fechas clave para recompra.'
+            },
+            slides: {
+              master: [
+                { src: 'assets/piezas/salvatore-master-bvi-pilares.png', note: 'BVI, beneficios funcionales/emocionales, pilares y referencias de categoría.' },
+                { src: 'assets/piezas/salvatore-master-racional-vip.png', note: 'Racional creativo y piezas VIP ("Tienes estilo").' },
+                { src: 'assets/piezas/salvatore-master-banner-editorial.png', note: 'Banner editorial y composiciones multi-dispositivo.' }
+              ],
+              social: [
+                { src: 'assets/piezas/salvatore-social-buyer-journey.png', note: 'Buyer Persona y etapas del Buyer Journey.' },
+                { src: 'assets/piezas/salvatore-social-stories-brillar.png', note: 'Campaña Tu turno de brillar y mockups de pauta.' }
+              ]
+            }
+          },
+          {
+            tag: 'Salud / Digital', name: 'Médicamid', initials: 'MM',
+            logo: 'assets/logos/medicamid.png',
+            sector: 'Salud & Terapias Alternativas',
+            summary: 'Propuesta de marca y campaña con servicios (Atlas Profilax, Metatron, +Scena, Virus Killer), BVI y 2 Buyer Personas.',
+            impact: 'Arquitectura de confianza clínica no invasiva, análisis de competencia y piezas Master Graphic.',
+            hasCaseStudy: true, hasCrm: true,
+            master: {
+              context: 'Vincular el servicio bandera Atlas Profilax con un ecosistema de diagnóstico y bienestar.',
+              execution: 'Propuesta de logo, BVI ("Disfruta cada momento"), pilares de marca y artes Master Graphic.',
+              outcome: 'Mensaje cercano y verificable para reducir dudas frente a tratamientos no invasivos.'
+            },
+            social: {
+              context: 'Segmentación de deportistas (lesiones) y familiares de adultos mayores (movilidad/dolor).',
+              execution: 'Benchmark de clínicas (Centir, Fisiolevve, Fisiokin, Reintegra, Ceremed) y mapas de decisión.',
+              outcome: 'Enfoque de contenido educativo y captación de citas por síntoma.'
+            },
+            crm: {
+              capture: 'Captación por síntoma (lesión deportiva o movilidad adulta) en formularios y WhatsApp.',
+              pipeline: 'Evaluación inicial, orientación de terapia, agendamiento y control.',
+              automation: 'Recordatorio de cita, envío de información previa y seguimiento post-sesión.'
+            },
+            slides: {
+              master: [
+                { src: 'assets/piezas/medicamid-master-identidad-servicios.png', note: 'Propuesta de logotipo y servicios: Atlas Profilax, Metatron, +Scena y Virus Killer.' },
+                { src: 'assets/piezas/medicamid-master-bvi-pilares.png', note: 'BVI, beneficios, razones para creer y pilares de marca.' },
+                { src: 'assets/piezas/medicamid-master-disfruta-momento.png', note: 'Master Graphic: "Disfruta cada momento" y conexión familiar.' }
+              ],
+              social: [
+                { src: 'assets/piezas/medicamid-social-research-competencia.png', note: 'Research de competencia en redes: comunidad, PTAT y engagement.' },
+                { src: 'assets/piezas/medicamid-social-buyer-deportista.png', note: 'Buyer Persona Deportista y etapas de decisión.' },
+                { src: 'assets/piezas/medicamid-social-buyer-familiar.png', note: 'Buyer Persona Familiar del Adulto Mayor y etapas de decisión.' }
+              ]
+            }
+          }
+        ]
+      },
+      {
+        id: 'compuven', category: 'agencia', open: false,
+        title: 'Compuven Graphic & Arte Parrilla (2016)',
+        brands: [
+          {
+            tag: 'Gráfica & Marca', name: 'Compuven Graphic', initials: 'CG',
+            logo: 'assets/logos/compuven-graphic.png',
+            sector: 'Artes Gráficas & Identidad · Home Office',
+            summary: 'Análisis de marketing operativo, reconstrucción estratégica de marca, línea gráfica y piezas Master Graphic.',
+            impact: 'Sistema de identidad C, papelería corporativa y creatividades de captación web/soporte 24x7.',
+            hasCaseStudy: true, hasCrm: true,
+            master: {
+              context: 'Ordenar identidad visual, línea gráfica corporativa, papelería y presencia web de Compuven Graphic.',
+              execution: 'Pieza maestra unificada: logotipo, línea gráfica, papelería corporativa y diseño web.',
+              outcome: 'Presentación coherente entre marca, papelería, sitio web y soporte comercial.'
+            },
+            social: {
+              context: 'Piezas de adquisición orientadas a búsquedas en internet y confianza técnica.',
+              execution: 'Creatividades de propuesta de valor ("Tus clientes están buscándote en internet" y soporte 24x7).',
+              outcome: 'Mayor claridad de oferta para personas y empresas.'
+            },
+            crm: {
+              capture: 'Captación desde piezas web, consultas de diseño y solicitudes de soporte.',
+              pipeline: 'Diagnóstico de marca, cotización de identidad/web, producción y entrega.',
+              automation: 'Seguimiento de propuestas activas y validación post-entrega.'
+            },
+            slides: {
+              master: [
+                { src: 'assets/piezas/compuven-graphic-master-identidad.png', note: 'Pieza maestra unificada: logotipo, línea gráfica, papelería corporativa y diseño web / presencia digital.' }
+              ],
+              social: [
+                { src: 'assets/piezas/compuven-graphic-social-master-graphic.png', note: 'Campañas feed cuadradas y banners horizontales de captación web y soporte 24/7.' }
+              ]
+            }
+          },
+          {
+            tag: 'Gastronomía & Eventos', name: 'Arte Parrilla', initials: 'AP',
+            logo: 'assets/logos/arte-parrilla.png',
+            sector: 'Restaurante & Eventos · Bucaramanga',
+            summary: 'Plan de lanzamiento 360 con BVI ("Maestros del Asado"), 3 Buyer Personas, campaña Equity y CRM/WhatsApp.',
+            impact: 'Mapa estratégico de marca, mix de contenidos, embudo Landing/Web y métricas de captación.',
+            hasCaseStudy: true, hasCrm: true,
+            master: {
+              context: 'Reposicionar el restaurante como experiencia de celebración familiar, social y corporativa.',
+              execution: 'BVI completo, logotipo Maestros del Asado y campaña Equity ("Es posible").',
+              outcome: 'Diferenciación frente a competencia directa e indirecta en Bucaramanga.'
+            },
+            social: {
+              context: 'Estrategia 360 con vinculación sobre resultados, dopamigrama de 1ª etapa y ampliación en 2ª etapa.',
+              execution: 'Ciclo de 360°, recorridos con Big Data/Telemarketing, activación por canales y ampliación con E-mailing y Blog.',
+              outcome: 'Puente medible entre comunidad, captura de leads, reservas y eventos especiales.'
+            },
+            crm: {
+              capture: 'Landing page de reserva especial, formularios y WhatsApp de ventas.',
+              pipeline: 'Registro de lead, confirmación automática, cotización de evento y cierre.',
+              automation: 'Notificación al equipo comercial, correo de seguimiento y base para mailing/telemarketing.'
+            },
+            slides: {
+              master: [
+                { src: 'assets/piezas/arte-parrilla-master-bvi.png', note: 'BVI completo: beneficios funcionales/emocionales, razones para creer y valores.' },
+                { src: 'assets/piezas/arte-parrilla-master-logotipo.png', note: 'Logotipo Arteparrilla · Maestros del Asado.' },
+                { src: 'assets/piezas/arte-parrilla-master-equity.png', note: 'Campaña Equity: "Es posible" y racional centrado en celebraciones.' }
+              ],
+              social: [
+                { src: 'assets/piezas/arte-parrilla-social-estrategia-360.png', note: 'Estrategia 360: investigación, planeación, diseño, ejecución, lanzamiento, conversión y resultados.' },
+                { src: 'assets/piezas/arte-parrilla-social-tacticas-digitales.png', note: 'Tácticas Digitales: vinculación sobre resultados, 1.º y 2.º recorrido con Big Data y telemarketing.' },
+                { src: 'assets/piezas/arte-parrilla-social-plan-accion-etapa-1.png', note: 'Plan de Acción · 1.ª Etapa (Dopamigrama): Social Media, Ads, Landing, SEO, Email y Big Data.' },
+                { src: 'assets/piezas/arte-parrilla-social-plan-accion-etapa-2.png', note: 'Plan de Acción · 2.ª Etapa Ampliación: Big Data, E-mailing y Blog para redirección comercial.' }
+              ]
+            }
+          }
+        ]
+      }
+    ];
+
+    const listEl = document.getElementById('accordionList');
+    const backdrop = document.getElementById('drawerBackdrop');
+    const drawerLogo = document.getElementById('drawerLogo');
+    const drawerTitle = document.getElementById('drawerTitle');
+    const drawerSector = document.getElementById('drawerSector');
+    const drawerDesc = document.getElementById('drawerDesc');
+    const drawerCarousel = document.getElementById('drawerCarousel');
+    const drawerTabDetail = document.getElementById('drawerTabDetail');
+    const crmTabBtn = document.getElementById('crmTabBtn');
+    const closeDrawerBtn = document.getElementById('closeDrawer');
+
+    let currentFilter = 'all';
+    let activeBrand = null;
+    let activeTab = 'master';
+    let slideIndex = 0;
+    let lastTrigger = null;
+
+    function renderLogo(brand, extraClass = '') {
+      return `
+        <div class="logo-slot ${extraClass}">
+          <img src="${brand.logo}" alt="Logo ${brand.name}" onerror="this.style.display='none'; this.nextElementSibling.style.display='block';" />
+          <span style="display:none;">${brand.initials}</span>
+        </div>
+      `;
+    }
+
+    function renderAccordions() {
+      listEl.innerHTML = CASE_GROUPS
+        .filter(g => currentFilter === 'all' || g.category === currentFilter)
+        .map(g => `
+          <div class="acc-item ${g.open ? 'open' : ''}">
+            <button class="acc-head" type="button" data-acc="${g.id}" aria-expanded="${g.open}">
+              <span>${g.title}</span>
+              <span>${g.open ? '−' : '+'}</span>
+            </button>
+            <div class="acc-body">
+              ${g.brands.map((b, bi) => `
+                <article class="brand-card">
+                  <div>
+                    <div class="brand-header">
+                      ${renderLogo(b)}
+                      <div>
+                        <div class="brand-tag">${b.tag}</div>
+                        <strong>${b.name}</strong>
+                      </div>
+                    </div>
+                    <div class="brand-sector">${b.sector}</div>
+                    <p style="color:var(--muted);font-size:13px;margin-top:6px;">${b.summary}</p>
+                    ${b.impact ? `<div class="brand-impact" style="margin-top:10px;">${b.impact}</div>` : ''}
+                  </div>
+                  ${b.hasCaseStudy ? `<button class="link-btn" type="button" data-open="${g.id}:${bi}">Ver caso →</button>` : ''}
+                </article>
+              `).join('')}
+            </div>
+          </div>
+        `).join('');
+    }
+
+    function renderCarousel() {
+      const slides = (activeBrand.slides && activeBrand.slides[activeTab]) || [];
+      if (!slides.length) {
+        drawerCarousel.innerHTML = '<div class="carousel-stage"><span class="carousel-empty">Evidencia visual pendiente de carga.</span></div>';
+        return;
+      }
+      const slide = slides[slideIndex % slides.length];
+      const showNav = slides.length > 1;
+      drawerCarousel.innerHTML = `
+        <div class="carousel-stage">
+          <img src="${slide.src}" alt="${activeBrand.name}" onerror="this.style.display='none'; this.nextElementSibling.style.display='block';" />
+          <span class="carousel-empty" style="display:none;">Archivo no encontrado: ${slide.src}</span>
+          ${showNav ? '<button type="button" class="carousel-btn prev" data-dir="-1" aria-label="Anterior">‹</button>' : ''}
+          ${showNav ? '<button type="button" class="carousel-btn next" data-dir="1" aria-label="Siguiente">›</button>' : ''}
+        </div>
+        <div class="carousel-bar">
+          <span>${slideIndex + 1} / ${slides.length}</span>
+          ${showNav ? `<div class="carousel-dots">${slides.map((_, i) => `<button type="button" class="carousel-dot ${i === slideIndex ? 'active' : ''}" data-dot="${i}" aria-label="Slide ${i + 1}"></button>`).join('')}</div>` : ''}
+        </div>
+        ${slide.note ? `<div class="carousel-note">${slide.note}</div>` : ''}
+      `;
+    }
+
+    function renderDrawerTab(tab) {
+      if (!activeBrand) return;
+      activeTab = (tab === 'crm' && !activeBrand.hasCrm) ? 'master' : tab;
+      document.querySelectorAll('.tab').forEach(t => t.classList.toggle('active', t.dataset.tab === activeTab));
+
+      if (activeTab === 'crm') {
+        const crm = activeBrand.crm || DEFAULT_CRM;
+        drawerCarousel.style.display = 'none';
+        drawerTabDetail.innerHTML = `
+          <div class="detail-blocks">
+            <div class="detail-box"><h4>Captación</h4><ul class="detail-list"><li><strong>Origen:</strong> ${crm.capture}</li></ul></div>
+            <div class="detail-box"><h4>Embudo</h4><ul class="detail-list"><li><strong>Seguimiento:</strong> ${crm.pipeline}</li></ul></div>
+            <div class="detail-box"><h4>Automatización</h4><ul class="detail-list"><li><strong>Nutrición:</strong> ${crm.automation}</li></ul></div>
+          </div>
+        `;
+        return;
+      }
+
+      drawerCarousel.style.display = 'flex';
+      slideIndex = 0;
+      renderCarousel();
+      const data = activeBrand[activeTab] || {};
+      drawerTabDetail.innerHTML = `
+        <div class="detail-blocks">
+          <div class="detail-box"><h4>Contexto</h4><ul class="detail-list"><li>${data.context || 'Enfoque estratégico documentado.'}</li></ul></div>
+          <div class="detail-box"><h4>Ejecución</h4><ul class="detail-list"><li>${data.execution || 'Coordinación de piezas y canales.'}</li></ul></div>
+          <div class="detail-box"><h4>Resultado</h4><ul class="detail-list"><li>${data.outcome || 'Alineación comercial y de marca.'}</li></ul></div>
+        </div>
+      `;
+    }
+
+    function openDrawer(groupId, brandIndex, trigger) {
+      const group = CASE_GROUPS.find(g => g.id === groupId);
+      const brand = group && group.brands[brandIndex];
+      if (!brand || !brand.hasCaseStudy) return;
+      activeBrand = brand;
+      lastTrigger = trigger || null;
+      drawerLogo.innerHTML = `<img src="${brand.logo}" alt="Logo ${brand.name}" onerror="this.style.display='none'; this.nextElementSibling.style.display='block';" /><span style="display:none;">${brand.initials}</span>`;
+      drawerTitle.textContent = brand.name;
+      drawerSector.textContent = brand.sector;
+      drawerDesc.textContent = brand.summary;
+      crmTabBtn.style.display = brand.hasCrm ? 'inline-block' : 'none';
+      backdrop.classList.add('open');
+      backdrop.setAttribute('aria-hidden', 'false');
+      renderDrawerTab('master');
+      closeDrawerBtn.focus();
+    }
+
+    function closeDrawer() {
+      backdrop.classList.remove('open');
+      backdrop.setAttribute('aria-hidden', 'true');
+      if (lastTrigger) lastTrigger.focus();
+    }
+
+    document.querySelector('.filters').addEventListener('click', (e) => {
+      const btn = e.target.closest('[data-filter]');
+      if (!btn) return;
+      currentFilter = btn.dataset.filter;
+      document.querySelectorAll('.filter-btn[data-filter]').forEach(b => b.classList.toggle('active', b === btn));
+      renderAccordions();
+    });
+
+    listEl.addEventListener('click', (e) => {
+      const accBtn = e.target.closest('[data-acc]');
+      if (accBtn) {
+        const group = CASE_GROUPS.find(g => g.id === accBtn.dataset.acc);
+        if (group) { group.open = !group.open; renderAccordions(); }
+        return;
+      }
+      const openBtn = e.target.closest('[data-open]');
+      if (openBtn) {
+        const [groupId, brandIndex] = openBtn.dataset.open.split(':');
+        openDrawer(groupId, Number(brandIndex), openBtn);
+      }
+    });
+
+    document.querySelector('.tabs').addEventListener('click', (e) => {
+      const tabBtn = e.target.closest('[data-tab]');
+      if (tabBtn) renderDrawerTab(tabBtn.dataset.tab);
+    });
+
+    drawerCarousel.addEventListener('click', (e) => {
+      const slides = (activeBrand && activeBrand.slides && activeBrand.slides[activeTab]) || [];
+      if (!slides.length) return;
+      const dirBtn = e.target.closest('[data-dir]');
+      if (dirBtn) {
+        slideIndex = (slideIndex + Number(dirBtn.dataset.dir) + slides.length) % slides.length;
+        renderCarousel();
+        return;
+      }
+      const dotBtn = e.target.closest('[data-dot]');
+      if (dotBtn) {
+        slideIndex = Number(dotBtn.dataset.dot);
+        renderCarousel();
+      }
+    });
+
+    closeDrawerBtn.addEventListener('click', closeDrawer);
+    backdrop.addEventListener('click', (e) => { if (e.target === backdrop) closeDrawer(); });
+    document.addEventListener('keydown', (e) => { if (e.key === 'Escape' && backdrop.classList.contains('open')) closeDrawer(); });
+
+    /* Desplegable de correo en #contacto */
+    const toggleEmailPanel = document.getElementById('toggleEmailPanel');
+    const emailPopover = document.getElementById('emailPopover');
+    const copyEmailBtn = document.getElementById('copyEmailBtn');
+    const emailFeedback = document.getElementById('emailFeedback');
+    const CONTACT_EMAIL = 'javierantoniozuloaga@gmail.com';
+
+    toggleEmailPanel.addEventListener('click', () => {
+      const isOpen = emailPopover.classList.toggle('open');
+      toggleEmailPanel.setAttribute('aria-expanded', String(isOpen));
+      if (isOpen) emailFeedback.textContent = '';
+    });
+
+    copyEmailBtn.addEventListener('click', async () => {
+      try {
+        await navigator.clipboard.writeText(CONTACT_EMAIL);
+        emailFeedback.textContent = 'Correo copiado al portapapeles.';
+      } catch {
+        emailFeedback.textContent = 'Selecciona o usa Abrir correo (App) / Gmail Web.';
+      }
+    });
+
+    /* Panel flotante de WhatsApp */
+    const waToggle = document.getElementById('waToggle');
+    const waPanel = document.getElementById('waPanel');
+    const waClose = document.getElementById('waClose');
+    const waPresets = document.getElementById('waPresets');
+    const waText = document.getElementById('waText');
+    const waLaunch = document.getElementById('waLaunch');
+    const waCopy = document.getElementById('waCopy');
+    const waNote = document.getElementById('waNote');
+    const WA_PHONE = '584142695990';
+
+    function syncWaLink() {
+      const msg = encodeURIComponent(
+        waText.value.trim() || 'Hola Javier, vi tu portafolio y me gustaría conversar.'
+      );
+      waLaunch.href = `https://wa.me/${WA_PHONE}?text=${msg}`;
+    }
+
+    waToggle.addEventListener('click', () => {
+      const open = waPanel.classList.toggle('open');
+      waToggle.setAttribute('aria-expanded', String(open));
+      if (open) {
+        syncWaLink();
+        waText.focus();
+      }
+    });
+
+    waClose.addEventListener('click', () => {
+      waPanel.classList.remove('open');
+      waToggle.setAttribute('aria-expanded', 'false');
+    });
+
+    waPresets.addEventListener('click', (e) => {
+      const btn = e.target.closest('[data-msg]');
+      if (!btn) return;
+      waPresets.querySelectorAll('.wa-preset-btn').forEach(b => b.classList.toggle('active', b === btn));
+      waText.value = btn.dataset.msg;
+      syncWaLink();
+      waNote.textContent = 'Mensaje listo para enviar por WhatsApp.';
+    });
+
+    waText.addEventListener('input', () => {
+      waPresets.querySelectorAll('.wa-preset-btn').forEach(b => b.classList.remove('active'));
+      syncWaLink();
+    });
+
+    waCopy.addEventListener('click', async () => {
+      const payload = `04142695990 (+58 414 269 5990) — ${waText.value.trim()}`;
+      try {
+        await navigator.clipboard.writeText(payload);
+        waNote.textContent = 'Número y mensaje copiados. Pégalos cuando quieras.';
+      } catch {
+        waNote.textContent = 'Usa "Abrir chat en WhatsApp" para continuar.';
+      }
+    });
+
+    renderAccordions();
+  </script>
+</body>
+</html>
