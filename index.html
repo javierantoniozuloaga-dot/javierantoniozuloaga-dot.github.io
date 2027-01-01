@@ -70,13 +70,26 @@
       font-size: 12px; letter-spacing: 0.08em; text-transform: uppercase;
       color: var(--teal); font-weight: 700; text-align: center; line-height: 1.45;
     }
-    .actions { display: flex; gap: 12px; flex-wrap: wrap; margin-top: 24px; }
+    .actions { display: flex; gap: 12px; flex-wrap: wrap; margin-top: 24px; position: relative; }
     .btn {
       display: inline-flex; align-items: center; gap: 8px; padding: 12px 20px; border-radius: 8px;
       text-decoration: none; font-weight: 600; font-size: 14px; cursor: pointer; border: 1px solid var(--ink);
     }
     .btn-primary { background: var(--teal); border-color: var(--teal); color: #FFFFFF; }
     .btn-ghost { background: var(--surface); color: var(--ink); }
+    .cv-dropdown { position: relative; display: inline-flex; }
+    .cv-menu {
+      display: none; position: absolute; top: calc(100% + 8px); left: 0; min-width: 220px;
+      background: var(--surface); border: 1px solid var(--border); border-radius: 10px;
+      box-shadow: 0 12px 28px rgba(18, 34, 32, 0.14); padding: 6px; z-index: 30;
+      flex-direction: column; gap: 4px;
+    }
+    .cv-menu.open { display: flex; }
+    .cv-menu a {
+      text-decoration: none; color: var(--ink); padding: 10px 12px; border-radius: 7px;
+      font-size: 13px; font-weight: 600; display: flex; justify-content: space-between; align-items: center;
+    }
+    .cv-menu a:hover { background: var(--bg); color: var(--teal); }
 
     .grid-4 { display: grid; grid-template-columns: repeat(auto-fit, minmax(220px, 1fr)); gap: 16px; margin-top: 24px; }
     .card {
@@ -317,7 +330,21 @@
           </p>
           <div class="actions">
             <a class="btn btn-primary" href="#casos">Ver casos ancla</a>
-            <a class="btn btn-ghost" href="assets/CV-Javier-Zuloaga.pdf" download>Descargar CV</a>
+            <div class="cv-dropdown" id="cvDropdown">
+              <button class="btn btn-ghost" id="cvToggleBtn" type="button" aria-expanded="false" aria-controls="cvMenu">
+                Descargar CV ▾
+              </button>
+              <div class="cv-menu" id="cvMenu" role="menu" aria-label="Seleccionar idioma del CV">
+                <a href="cv/cv_javier_zuloaga_2027.pdf" download="cv_javier_zuloaga_2027.pdf" role="menuitem">
+                  <span>Español (ES)</span>
+                  <span style="color:var(--teal);font-size:11px;">PDF</span>
+                </a>
+                <a href="cv/cv_javier_zuloaga_2027_en.pdf" download="cv_javier_zuloaga_2027_en.pdf" role="menuitem">
+                  <span>English (EN)</span>
+                  <span style="color:var(--teal);font-size:11px;">PDF</span>
+                </a>
+              </div>
+            </div>
           </div>
         </div>
       </div>
@@ -393,6 +420,14 @@
               <strong>Bandes Corp · Grupo Brandes</strong>
               <div class="tl-role">Coordinador de Mercadeo · Marketing Management</div>
               <p style="color:var(--muted);font-size:14px;">Dirección de mercadeo y comercialización para +Inmuebles, centros comerciales y BandePellet.</p>
+            </div>
+          </div>
+          <div class="tl-row">
+            <div class="tl-year">2025–2026</div>
+            <div>
+              <strong>Consultoría Independiente & Arquitectura de Marca</strong>
+              <div class="tl-role">Marketing Management · IA Aplicada · Ecosistema Digital</div>
+              <p style="color:var(--muted);font-size:14px;">Manual de marca 2027, flujos de IA aplicada y arquitectura modular del Ecosistema Digital del Emprendedor (Kit para Marcas con Propósito, Buyer Persona en Acción y Hot Lead Machine).</p>
             </div>
           </div>
         </div>
@@ -1383,6 +1418,31 @@
       if (lastTrigger) lastTrigger.focus();
     }
 
+    /* Selector de idioma para Descargar CV */
+    const cvDropdown = document.getElementById('cvDropdown');
+    const cvToggleBtn = document.getElementById('cvToggleBtn');
+    const cvMenu = document.getElementById('cvMenu');
+
+    cvToggleBtn.addEventListener('click', (e) => {
+      e.stopPropagation();
+      const isOpen = cvMenu.classList.toggle('open');
+      cvToggleBtn.setAttribute('aria-expanded', String(isOpen));
+    });
+
+    cvMenu.addEventListener('click', (e) => {
+      if (e.target.closest('a')) {
+        cvMenu.classList.remove('open');
+        cvToggleBtn.setAttribute('aria-expanded', 'false');
+      }
+    });
+
+    document.addEventListener('click', (e) => {
+      if (!cvDropdown.contains(e.target)) {
+        cvMenu.classList.remove('open');
+        cvToggleBtn.setAttribute('aria-expanded', 'false');
+      }
+    });
+
     document.querySelector('.filters').addEventListener('click', (e) => {
       const btn = e.target.closest('[data-filter]');
       if (!btn) return;
@@ -1428,7 +1488,13 @@
 
     closeDrawerBtn.addEventListener('click', closeDrawer);
     backdrop.addEventListener('click', (e) => { if (e.target === backdrop) closeDrawer(); });
-    document.addEventListener('keydown', (e) => { if (e.key === 'Escape' && backdrop.classList.contains('open')) closeDrawer(); });
+    document.addEventListener('keydown', (e) => {
+      if (e.key === 'Escape') {
+        if (backdrop.classList.contains('open')) closeDrawer();
+        cvMenu.classList.remove('open');
+        cvToggleBtn.setAttribute('aria-expanded', 'false');
+      }
+    });
 
     /* Desplegable de correo en #contacto */
     const toggleEmailPanel = document.getElementById('toggleEmailPanel');
